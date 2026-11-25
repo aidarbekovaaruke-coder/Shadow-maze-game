@@ -1,0 +1,350 @@
+[gd_scene format=3 uid="uid://cgirlchar001"]
+
+[ext_resource type="Script" path="res://characters/CharacterModel.gd" id="1_char_script"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_SkinLily"]
+albedo_color = Color(0.98, 0.93, 0.9, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_BlushLily"]
+albedo_color = Color(0.98, 0.68, 0.74, 1)
+roughness = 0.8
+
+[sub_resource type="StandardMaterial3D" id="Mat_CaramelHair"]
+albedo_color = Color(0.74, 0.5, 0.28, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_LightEyebrow"]
+albedo_color = Color(0.58, 0.38, 0.22, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_EyeSclera"]
+albedo_color = Color(1, 1, 1, 1)
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="Mat_EyeIrisLily"]
+albedo_color = Color(0.34, 0.22, 0.16, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(0.3, 0.18, 0.12, 1)
+emission_energy_multiplier = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_EyeHighlight"]
+albedo_color = Color(1, 1, 1, 1)
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_PinkLips"]
+albedo_color = Color(0.92, 0.55, 0.62, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_PinkHoodie"]
+albedo_color = Color(0.88, 0.65, 0.7, 1)
+roughness = 0.6
+
+[sub_resource type="StandardMaterial3D" id="Mat_PinkHoodieDark"]
+albedo_color = Color(0.8, 0.56, 0.62, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_CharcoalSweatpants"]
+albedo_color = Color(0.28, 0.3, 0.34, 1)
+roughness = 0.65
+
+[sub_resource type="StandardMaterial3D" id="Mat_WhiteSneakers"]
+albedo_color = Color(0.95, 0.96, 0.98, 1)
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="Mat_LanternBrass"]
+albedo_color = Color(0.32, 0.28, 0.22, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="StandardMaterial3D" id="Mat_LanternGlass"]
+transparency = 1
+albedo_color = Color(1, 0.92, 0.75, 0.45)
+roughness = 0.15
+
+[sub_resource type="StandardMaterial3D" id="Mat_LanternFlame"]
+albedo_color = Color(1, 0.85, 0.45, 1)
+emission_enabled = true
+emission = Color(1, 0.85, 0.45, 1)
+emission_energy_multiplier = 3.5
+
+[sub_resource type="BoxMesh" id="Mesh_TorsoLily"]
+material = SubResource("Mat_PinkHoodie")
+size = Vector3(0.38, 0.56, 0.2)
+
+[sub_resource type="BoxMesh" id="Mesh_HoodiePocket"]
+material = SubResource("Mat_PinkHoodieDark")
+size = Vector3(0.24, 0.16, 0.04)
+
+[sub_resource type="BoxMesh" id="Mesh_HoodBack"]
+material = SubResource("Mat_PinkHoodieDark")
+size = Vector3(0.3, 0.2, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_Drawstring"]
+material = SubResource("Mat_PinkHoodieDark")
+size = Vector3(0.015, 0.14, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_HeadLily"]
+material = SubResource("Mat_SkinLily")
+size = Vector3(0.36, 0.36, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_EyeSclera"]
+material = SubResource("Mat_EyeSclera")
+size = Vector3(0.045, 0.045, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_EyeIris"]
+material = SubResource("Mat_EyeIrisLily")
+size = Vector3(0.045, 0.045, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_PupilGleam"]
+material = SubResource("Mat_EyeHighlight")
+size = Vector3(0.02, 0.02, 0.012)
+
+[sub_resource type="BoxMesh" id="Mesh_Eyebrow"]
+material = SubResource("Mat_LightEyebrow")
+size = Vector3(0.08, 0.025, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_Blush"]
+material = SubResource("Mat_BlushLily")
+size = Vector3(0.05, 0.025, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_Lips"]
+material = SubResource("Mat_PinkLips")
+size = Vector3(0.07, 0.022, 0.01)
+
+[sub_resource type="BoxMesh" id="Mesh_HairCrown"]
+material = SubResource("Mat_CaramelHair")
+size = Vector3(0.38, 0.08, 0.38)
+
+[sub_resource type="BoxMesh" id="Mesh_HairBack"]
+material = SubResource("Mat_CaramelHair")
+size = Vector3(0.38, 0.3, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_HairSide"]
+material = SubResource("Mat_CaramelHair")
+size = Vector3(0.05, 0.28, 0.36)
+
+[sub_resource type="BoxMesh" id="Mesh_HairBangs"]
+material = SubResource("Mat_CaramelHair")
+size = Vector3(0.32, 0.08, 0.05)
+
+[sub_resource type="BoxMesh" id="Mesh_HairLock"]
+material = SubResource("Mat_CaramelHair")
+size = Vector3(0.06, 0.26, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_ArmSleeve"]
+material = SubResource("Mat_PinkHoodie")
+size = Vector3(0.14, 0.4, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_HandLily"]
+material = SubResource("Mat_SkinLily")
+size = Vector3(0.136, 0.14, 0.156)
+
+[sub_resource type="BoxMesh" id="Mesh_LanternCap"]
+material = SubResource("Mat_LanternBrass")
+size = Vector3(0.16, 0.04, 0.16)
+
+[sub_resource type="BoxMesh" id="Mesh_LanternGlass"]
+material = SubResource("Mat_LanternGlass")
+size = Vector3(0.13, 0.14, 0.13)
+
+[sub_resource type="BoxMesh" id="Mesh_LanternFlame"]
+material = SubResource("Mat_LanternFlame")
+size = Vector3(0.06, 0.08, 0.06)
+
+[sub_resource type="BoxMesh" id="Mesh_LanternChain"]
+material = SubResource("Mat_LanternBrass")
+size = Vector3(0.03, 0.08, 0.03)
+
+[sub_resource type="BoxMesh" id="Mesh_LegPants"]
+material = SubResource("Mat_CharcoalSweatpants")
+size = Vector3(0.18, 0.4, 0.18)
+
+[sub_resource type="BoxMesh" id="Mesh_Shoe"]
+material = SubResource("Mat_WhiteSneakers")
+size = Vector3(0.184, 0.12, 0.184)
+
+[node name="GirlCharacter" type="Node3D"]
+script = ExtResource("1_char_script")
+character_gender = "girl"
+character_name = "Lily"
+character_title = "The Lightbearer"
+character_quote = "«Let the lantern guide us through the darkness...»"
+
+[node name="Torso" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+
+[node name="OutfitTop" type="MeshInstance3D" parent="Torso"]
+mesh = SubResource("Mesh_TorsoLily")
+
+[node name="HoodiePocket" type="MeshInstance3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.16, -0.11)
+mesh = SubResource("Mesh_HoodiePocket")
+
+[node name="HoodBack" type="MeshInstance3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.16, 0.12)
+mesh = SubResource("Mesh_HoodBack")
+
+[node name="DrawstringL" type="MeshInstance3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06, 0.06, -0.106)
+mesh = SubResource("Mesh_Drawstring")
+
+[node name="DrawstringR" type="MeshInstance3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.06, 0.06, -0.106)
+mesh = SubResource("Mesh_Drawstring")
+
+[node name="Head" type="Node3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Torso/Head"]
+mesh = SubResource("Mesh_HeadLily")
+
+[node name="EyebrowL" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.068, 0.05, -0.181)
+mesh = SubResource("Mesh_Eyebrow")
+
+[node name="EyebrowR" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.068, 0.05, -0.181)
+mesh = SubResource("Mesh_Eyebrow")
+
+[node name="EyeScleraL" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, -0.01, -0.181)
+mesh = SubResource("Mesh_EyeSclera")
+
+[node name="EyeIrisL" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, -0.01, -0.181)
+mesh = SubResource("Mesh_EyeIris")
+
+[node name="GleamL" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.038, 0.005, -0.1815)
+mesh = SubResource("Mesh_PupilGleam")
+
+[node name="EyeScleraR" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09, -0.01, -0.181)
+mesh = SubResource("Mesh_EyeSclera")
+
+[node name="EyeIrisR" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, -0.01, -0.181)
+mesh = SubResource("Mesh_EyeIris")
+
+[node name="GleamR" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052, 0.005, -0.1815)
+mesh = SubResource("Mesh_PupilGleam")
+
+[node name="BlushL" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.11, -0.055, -0.181)
+mesh = SubResource("Mesh_Blush")
+
+[node name="BlushR" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.11, -0.055, -0.181)
+mesh = SubResource("Mesh_Blush")
+
+[node name="Lips" type="MeshInstance3D" parent="Torso/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.09, -0.181)
+mesh = SubResource("Mesh_Lips")
+
+[node name="HairGroup" type="Node3D" parent="Torso/Head"]
+
+[node name="HairCrown" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.145, 0)
+mesh = SubResource("Mesh_HairCrown")
+
+[node name="HairBack" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0.17)
+mesh = SubResource("Mesh_HairBack")
+
+[node name="HairSideL" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17, 0.04, 0.01)
+mesh = SubResource("Mesh_HairSide")
+
+[node name="HairSideR" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.17, 0.04, 0.01)
+mesh = SubResource("Mesh_HairSide")
+
+[node name="HairBangs" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14, -0.17)
+mesh = SubResource("Mesh_HairBangs")
+
+[node name="HairLockL" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.16, -0.15, -0.12)
+mesh = SubResource("Mesh_HairLock")
+
+[node name="HairLockR" type="MeshInstance3D" parent="Torso/Head/HairGroup"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, -0.15, -0.12)
+mesh = SubResource("Mesh_HairLock")
+
+[node name="ArmL" type="Node3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.27, 0.2, 0)
+
+[node name="SleeveL" type="MeshInstance3D" parent="Torso/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("Mesh_ArmSleeve")
+
+[node name="HandL" type="MeshInstance3D" parent="Torso/ArmL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47, 0)
+mesh = SubResource("Mesh_HandLily")
+
+[node name="Lantern" type="Node3D" parent="Torso/ArmL/HandL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.08, -0.14)
+
+[node name="Chain" type="MeshInstance3D" parent="Torso/ArmL/HandL/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+mesh = SubResource("Mesh_LanternChain")
+
+[node name="Cap" type="MeshInstance3D" parent="Torso/ArmL/HandL/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+mesh = SubResource("Mesh_LanternCap")
+
+[node name="Glass" type="MeshInstance3D" parent="Torso/ArmL/HandL/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Mesh_LanternGlass")
+
+[node name="Flame" type="MeshInstance3D" parent="Torso/ArmL/HandL/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+mesh = SubResource("Mesh_LanternFlame")
+
+[node name="Base" type="MeshInstance3D" parent="Torso/ArmL/HandL/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("Mesh_LanternCap")
+
+[node name="LanternLight" type="OmniLight3D" parent="Torso/ArmL/HandL/Lantern"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.02, 0)
+light_color = Color(1, 0.86, 0.55, 1)
+light_energy = 1.8
+omni_range = 3.0
+
+[node name="ArmR" type="Node3D" parent="Torso"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.27, 0.2, 0)
+
+[node name="SleeveR" type="MeshInstance3D" parent="Torso/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("Mesh_ArmSleeve")
+
+[node name="HandR" type="MeshInstance3D" parent="Torso/ArmR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.47, 0)
+mesh = SubResource("Mesh_HandLily")
+
+[node name="LegL" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0.52, 0)
+
+[node name="OutfitPantsL" type="MeshInstance3D" parent="LegL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("Mesh_LegPants")
+
+[node name="ShoeL" type="MeshInstance3D" parent="LegL"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, 0)
+mesh = SubResource("Mesh_Shoe")
+
+[node name="LegR" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.52, 0)
+
+[node name="OutfitPantsR" type="MeshInstance3D" parent="LegR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.2, 0)
+mesh = SubResource("Mesh_LegPants")
+
+[node name="ShoeR" type="MeshInstance3D" parent="LegR"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46, 0)
+mesh = SubResource("Mesh_Shoe")

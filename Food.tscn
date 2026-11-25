@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://dpfooditem001"]
+
+[ext_resource type="Script" path="res://Food.gd" id="1_food"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_food"]
+radius = 0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_food"]
+albedo_color = Color(0.95, 0.45, 0.15, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.9, 0.3, 0.1, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_food"]
+material = SubResource("StandardMaterial3D_food")
+radius = 0.22
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_leaf"]
+albedo_color = Color(0.2, 0.8, 0.2, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_leaf"]
+material = SubResource("StandardMaterial3D_leaf")
+size = Vector3(0.06, 0.12, 0.06)
+
+[node name="Food" type="Area3D" unique_id=770112233]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+collision_layer = 4
+collision_mask = 2
+script = ExtResource("1_food")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=770112234]
+shape = SubResource("SphereShape3D_food")
+
+[node name="MeshRoot" type="Node3D" parent="." unique_id=770112235]
+
+[node name="FoodMesh" type="MeshInstance3D" parent="MeshRoot" unique_id=770112236]
+mesh = SubResource("SphereMesh_food")
+
+[node name="Leaf" type="MeshInstance3D" parent="MeshRoot" unique_id=770112237]
+transform = Transform3D(1, 0, 0, 0, 0.866025, -0.5, 0, 0.5, 0.866025, 0, 0.22, 0)
+mesh = SubResource("BoxMesh_leaf")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=770112238]
+light_color = Color(1, 0.75, 0.4, 1)
+light_energy = 1.2
+omni_range = 3.5
+
+[node name="Label3D" type="Label3D" parent="." unique_id=770112239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+billboard = 1
+text = "Ration [+HP]"
+font_size = 28
+outline_size = 6
+outline_modulate = Color(0, 0, 0, 1)
+modulate = Color(1, 0.9, 0.5, 1)

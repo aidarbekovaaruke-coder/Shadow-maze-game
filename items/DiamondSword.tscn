@@ -1,0 +1,184 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://items/DiamondSword.gd" id="1_1q76h"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mlunc"]
+transparency = 1
+albedo_color = Color(0.48, 0.88, 1, 0.88)
+metallic = 0.2
+roughness = 0.08
+emission_enabled = true
+emission = Color(0.28, 0.8, 1, 1)
+emission_energy_multiplier = 0.65
+rim_enabled = true
+rim = 0.9
+rim_tint = 0.7
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_xp0od"]
+_surfaces = [{
+"aabb": AABB(-0.065, 0, -0.019, 0.13, 1.05, 0.038),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_mlunc"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 84,
+"vertex_data": PackedByteArray("AAAAAAAAAADjpZs8uB6FPQAAAAAAAAAAuB6FPSlcjz4AAAAAAAAAAAAAAADjpZs8uB6FPSlcjz4AAAAAAAAAAClcjz68dJM8uB6FvQAAAAAAAAAAAAAAAAAAAADjpZs8AAAAAClcjz68dJM8uB6FvQAAAAAAAAAAAAAAAClcjz68dJM8uB6FvSlcjz4AAAAAuB6FPQAAAAAAAAAAAAAAAAAAAADjpZu8AAAAAClcjz68dJO8uB6FPQAAAAAAAAAAAAAAAClcjz68dJO8uB6FPSlcjz4AAAAAAAAAAAAAAADjpZu8uB6FvQAAAAAAAAAAuB6FvSlcjz4AAAAAAAAAAAAAAADjpZu8uB6FvSlcjz4AAAAAAAAAAClcjz68dJO8AAAAAClcjz68dJM8uB6FPSlcjz4AAAAAtvN9PSlcDz8AAAAAAAAAAClcjz68dJM8tvN9PSlcDz8AAAAAAAAAAClcDz+WQ4s8uB6FvSlcjz4AAAAAAAAAAClcjz68dJM8AAAAAClcDz+WQ4s8uB6FvSlcjz4AAAAAAAAAAClcDz+WQ4s8tvN9vSlcDz8AAAAAuB6FPSlcjz4AAAAAAAAAAClcjz68dJO8AAAAAClcDz+WQ4u8uB6FPSlcjz4AAAAAAAAAAClcDz+WQ4u8tvN9PSlcDz8AAAAAAAAAAClcjz68dJO8uB6FvSlcjz4AAAAAtvN9vSlcDz8AAAAAAAAAAClcjz68dJO8tvN9vSlcDz8AAAAAAAAAAClcDz+WQ4u8AAAAAClcDz+WQ4s8tvN9PSlcDz8AAAAAaJFtPc3MTD8AAAAAAAAAAClcDz+WQ4s8aJFtPc3MTD8AAAAAAAAAAM3MTD+PwnU8tvN9vSlcDz8AAAAAAAAAAClcDz+WQ4s8AAAAAM3MTD+PwnU8tvN9vSlcDz8AAAAAAAAAAM3MTD+PwnU8aJFtvc3MTD8AAAAAtvN9PSlcDz8AAAAAAAAAAClcDz+WQ4u8AAAAAM3MTD+PwnW8tvN9PSlcDz8AAAAAAAAAAM3MTD+PwnW8aJFtPc3MTD8AAAAAAAAAAClcDz+WQ4u8tvN9vSlcDz8AAAAAaJFtvc3MTD8AAAAAAAAAAClcDz+WQ4u8aJFtvc3MTD8AAAAAAAAAAM3MTD+PwnW8AAAAAM3MTD+PwnU8aJFtPc3MTD8AAAAAAAAAAGZmhj8AAAAAaJFtvc3MTD8AAAAAAAAAAM3MTD+PwnU8AAAAAGZmhj8AAAAAaJFtPc3MTD8AAAAAAAAAAM3MTD+PwnW8AAAAAGZmhj8AAAAAAAAAAM3MTD+PwnW8aJFtvc3MTD8AAAAAAAAAAGZmhj8AAAAARwDRCkJ1AIb1RMB/cqpep1gBAn9ZgH3ARwDRCkJ1AIZYAQJ/WYB9wKH/WgBagFuAwP8JOzqqWKdHANEKQnUAhqH/WgBagFuAwP8JOzqqWKeh/1oAWoBbgAL/pn5ZgIC/9UTAf3KqXqfRirh/N3W/haR/oX+3gCyA9UTAf3KqXqekf6F/t4AsgFgBAn9ZgH3A0Yq4fzd1v4XA/wk7OqpYpwL/pn5ZgIC/0Yq4fzd1v4UC/6Z+WYCAv6R/oX+3gCyAof9aAFqAW4BYAQJ/WYB9wGcC8X1QgAbBof9aAFqAW4BnAvF9UIAGwVX/XABbgIKAAv+mflmAgL+h/1oAWoBbgFX/XABbgIKAAv+mflmAgL9V/1wAW4CCgPH9mH1QgPi+WAECf1mAfcCkf6F/t4AsgKJ/VX8EgS2AWAECf1mAfcCif1V/BIEtgGcC8X1QgAbBpH+hf7eALIAC/6Z+WYCAv/H9mH1QgPi+pH+hf7eALIDx/Zh9UID4vqJ/VX8EgS2AVf9cAFuAgoBnAvF9UIAGwS8HjUSCVemyVf9cAFuAgoAvB41EglXpsqr8dwZZhgKF8f2YfVCA+L5V/1wAW4CCgKr8dwZZhgKF8f2YfVCA+L6q/HcGWYYChY3Ez3hlVoytZwLxfVCABsGif1V/BIEtgIh5qnxliTODZwLxfVCABsGIeap8ZYkzgy8HjUSCVemyon9VfwSBLYDx/Zh9UID4vo3Ez3hlVoyton9VfwSBLYCNxM94ZVaMrYh5qnxliTODqvx3BlmGAoUvB41EglXpsv9/AAAAAP+/jcTPeGVWjK2q/HcGWYYChf9/AAAAAP+/LweNRIJV6bKIeap8ZYkzg/9/AAAAAP+/iHmqfGWJM4ONxM94ZVaMrf9/AAAAAP+/")
+}]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_arjpc"]
+transparency = 1
+albedo_color = Color(0.7, 0.95, 1, 0.95)
+emission_enabled = true
+emission = Color(0.6, 0.95, 1, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7q6xu"]
+material = SubResource("StandardMaterial3D_arjpc")
+size = Vector3(0.015, 0.85, 0.015)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v2alu"]
+albedo_color = Color(0.16, 0.18, 0.22, 1)
+metallic = 0.85
+roughness = 0.28
+
+[sub_resource type="BoxMesh" id="BoxMesh_v13xs"]
+material = SubResource("StandardMaterial3D_v2alu")
+size = Vector3(0.38, 0.045, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ovbbh"]
+material = SubResource("StandardMaterial3D_v2alu")
+size = Vector3(0.05, 0.038, 0.075)
+
+[sub_resource type="BoxMesh" id="BoxMesh_m3co1"]
+material = SubResource("StandardMaterial3D_v2alu")
+size = Vector3(0.05, 0.038, 0.075)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0jxmn"]
+albedo_color = Color(0.38, 0.23, 0.14, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_xctou"]
+material = SubResource("StandardMaterial3D_0jxmn")
+top_radius = 0.025
+bottom_radius = 0.022
+height = 0.24
+radial_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_tstqs"]
+material = SubResource("StandardMaterial3D_0jxmn")
+inner_radius = 0.023
+outer_radius = 0.028
+rings = 12
+ring_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_5ucp7"]
+material = SubResource("StandardMaterial3D_0jxmn")
+inner_radius = 0.023
+outer_radius = 0.028
+rings = 12
+ring_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_dx6e4"]
+material = SubResource("StandardMaterial3D_0jxmn")
+inner_radius = 0.023
+outer_radius = 0.028
+rings = 12
+ring_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_nnu45"]
+material = SubResource("StandardMaterial3D_0jxmn")
+inner_radius = 0.023
+outer_radius = 0.028
+rings = 12
+ring_segments = 12
+
+[sub_resource type="TorusMesh" id="TorusMesh_tebn5"]
+material = SubResource("StandardMaterial3D_0jxmn")
+inner_radius = 0.023
+outer_radius = 0.028
+rings = 12
+ring_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wma7f"]
+transparency = 1
+albedo_color = Color(0.42, 0.9, 1, 0.9)
+metallic = 0.3
+roughness = 0.1
+emission_enabled = true
+emission = Color(0.35, 0.85, 1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_srasc"]
+material = SubResource("StandardMaterial3D_wma7f")
+size = Vector3(0.024, 0.04, 0.03)
+
+[sub_resource type="ArrayMesh" id="ArrayMesh_6p1de"]
+_surfaces = [{
+"aabb": AABB(-0.038, -0.05, -0.038, 0.076, 0.088, 0.076),
+"format": 34359738375,
+"material": SubResource("StandardMaterial3D_wma7f"),
+"primitive": 3,
+"uv_scale": Vector4(0, 0, 0, 0),
+"vertex_count": 24,
+"vertex_data": PackedByteArray("AAAAAOOlGz0AAAAA46UbPQAAAAAAAAAAAAAAAAAAAADjpRs9AAAAAOOlGz0AAAAAAAAAAAAAAADjpRs946UbvQAAAAAAAAAAAAAAAOOlGz0AAAAA46UbvQAAAAAAAAAAAAAAAAAAAADjpRu9AAAAAOOlGz0AAAAAAAAAAAAAAADjpRu946UbPQAAAAAAAAAAAAAAAM3MTL0AAAAAAAAAAAAAAADjpRs946UbPQAAAAAAAAAAAAAAAM3MTL0AAAAA46UbvQAAAAAAAAAAAAAAAAAAAADjpRs9AAAAAM3MTL0AAAAAAAAAAAAAAADjpRu946UbvQAAAAAAAAAAAAAAAM3MTL0AAAAA46UbPQAAAAAAAAAAAAAAAAAAAADjpRu9/3///wAA/7/K9TOKHn8Qxf9/M4oef4GF/3///wAA/7//fzOKHn+BhTQKM4oef+66/3///wAA/780CjOKHn/uusr1///8dG+A/3///wAA/7/K9f///HRvgMr1M4oefxDF/38AAAAA/7//fzOKHn+Bhcr1M4oefxDF/38AAAAA/780CjOKHn/uuv9/M4oef4GF/38AAAAA/7/K9f///HRvgDQKM4oef+66/38AAAAA/7/K9TOKHn8Qxcr1///8dG+A")
+}]
+
+[node name="DiamondSword" type="Node3D" unique_id=2054316617]
+script = ExtResource("1_1q76h")
+
+[node name="Blade" type="MeshInstance3D" parent="." unique_id=1752324536]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("ArrayMesh_xp0od")
+
+[node name="BladeCore" type="MeshInstance3D" parent="." unique_id=1066554215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, 0)
+mesh = SubResource("BoxMesh_7q6xu")
+
+[node name="Crossguard" type="MeshInstance3D" parent="." unique_id=2063309706]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 0)
+mesh = SubResource("BoxMesh_v13xs")
+
+[node name="GuardTipL" type="MeshInstance3D" parent="." unique_id=1216633406]
+transform = Transform3D(0.9659258, -0.25881904, 0, 0.25881904, 0.9659258, 0, 0, 0, 1, -0.2, 0.025, 0)
+mesh = SubResource("BoxMesh_ovbbh")
+
+[node name="GuardTipR" type="MeshInstance3D" parent="." unique_id=1543032579]
+transform = Transform3D(0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0, 0, 1, 0.2, 0.025, 0)
+mesh = SubResource("BoxMesh_m3co1")
+
+[node name="Grip" type="MeshInstance3D" parent="." unique_id=1330121578]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CylinderMesh_xctou")
+
+[node name="WrapBand_0" type="MeshInstance3D" parent="." unique_id=239323663]
+transform = Transform3D(0.99026805, 0.1391731, 0, -0.13613184, 0.96862835, -0.2079117, -0.028935717, 0.20588832, 0.9781476, 0, -0.04, 0)
+mesh = SubResource("TorusMesh_tstqs")
+
+[node name="WrapBand_1" type="MeshInstance3D" parent="." unique_id=1045132304]
+transform = Transform3D(0.99026805, 0.1391731, 0, -0.13613184, 0.96862835, -0.2079117, -0.028935717, 0.20588832, 0.9781476, 0, -0.082, 0)
+mesh = SubResource("TorusMesh_5ucp7")
+
+[node name="WrapBand_2" type="MeshInstance3D" parent="." unique_id=534305770]
+transform = Transform3D(0.99026805, 0.1391731, 0, -0.13613184, 0.96862835, -0.2079117, -0.028935717, 0.20588832, 0.9781476, 0, -0.124, 0)
+mesh = SubResource("TorusMesh_dx6e4")
+
+[node name="WrapBand_3" type="MeshInstance3D" parent="." unique_id=798890198]
+transform = Transform3D(0.99026805, 0.1391731, 0, -0.13613184, 0.96862835, -0.2079117, -0.028935717, 0.20588832, 0.9781476, 0, -0.166, 0)
+mesh = SubResource("TorusMesh_nnu45")
+
+[node name="WrapBand_4" type="MeshInstance3D" parent="." unique_id=231759597]
+transform = Transform3D(0.99026805, 0.1391731, 0, -0.13613184, 0.96862835, -0.2079117, -0.028935717, 0.20588832, 0.9781476, 0, -0.208, 0)
+mesh = SubResource("TorusMesh_tebn5")
+
+[node name="HiltCrystalPeek" type="MeshInstance3D" parent="." unique_id=783843407]
+transform = Transform3D(0.90630776, -0.42261827, 0, 0.42261827, 0.90630776, 0, 0, 0, 1, 0.015, -0.17, 0.01)
+mesh = SubResource("BoxMesh_srasc")
+
+[node name="PommelDiamond" type="MeshInstance3D" parent="." unique_id=600774985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27, 0)
+mesh = SubResource("ArrayMesh_6p1de")
+
+[node name="SwordGlowLight" type="OmniLight3D" parent="." unique_id=1541418824]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+light_color = Color(0.35, 0.88, 1, 1)
+light_energy = 2.4
+omni_range = 2.2

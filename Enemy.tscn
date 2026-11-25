@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://c8nem0enm001"]
+
+[ext_resource type="Script" path="res://Enemy.gd" id="1_enemy"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_enemy"]
+radius = 0.38
+height = 1.8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_armor"]
+albedo_color = Color(0.784, 0.490, 0.529, 1)
+metallic = 0.75
+roughness = 0.35
+emission_enabled = true
+emission = Color(0.784, 0.490, 0.529, 1)
+emission_energy_multiplier = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+material = SubResource("StandardMaterial3D_armor")
+size = Vector3(0.5, 0.7, 0.3)
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+material = SubResource("StandardMaterial3D_armor")
+radius = 0.2
+height = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eye"]
+albedo_color = Color(1, 0.1, 0.1, 1)
+emission_enabled = true
+emission = Color(1, 0.15, 0.15, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = SubResource("StandardMaterial3D_eye")
+radius = 0.04
+height = 0.08
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_limb"]
+albedo_color = Color(0.58, 0.34, 0.38, 1)
+metallic = 0.6
+roughness = 0.45
+
+[sub_resource type="BoxMesh" id="BoxMesh_limb"]
+material = SubResource("StandardMaterial3D_limb")
+size = Vector3(0.14, 0.6, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blade"]
+albedo_color = Color(0.85, 0.2, 0.2, 1)
+metallic = 0.9
+roughness = 0.2
+emission_enabled = true
+emission = Color(0.8, 0.1, 0.1, 1)
+emission_energy_multiplier = 0.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_weapon"]
+material = SubResource("StandardMaterial3D_blade")
+size = Vector3(0.06, 0.8, 0.08)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=880112233 groups=["enemies"]]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_enemy")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=880112234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_enemy")
+
+[node name="RayFront" type="RayCast3D" parent="." unique_id=880112235]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, 0, -1.8)
+
+[node name="HealthLabel" type="Label3D" parent="." unique_id=880112236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.15, 0)
+billboard = 1
+text = "Guard: 60/60 HP"
+font_size = 28
+outline_size = 6
+outline_modulate = Color(0, 0, 0, 1)
+modulate = Color(0.3, 1, 0.4, 1)
+
+[node name="AlertLabel" type="Label3D" parent="." unique_id=880112237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.45, 0)
+visible = false
+billboard = 1
+text = "!"
+font_size = 38
+outline_size = 8
+outline_modulate = Color(0, 0, 0, 1)
+modulate = Color(1, 0.2, 0.2, 1)
+
+[node name="VisualRoot" type="Node3D" parent="." unique_id=880112238]
+
+[node name="Body" type="MeshInstance3D" parent="VisualRoot" unique_id=880112239]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+mesh = SubResource("BoxMesh_body")
+
+[node name="Head" type="MeshInstance3D" parent="VisualRoot" unique_id=880112240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.48, 0)
+mesh = SubResource("SphereMesh_head")
+
+[node name="EyeL" type="MeshInstance3D" parent="VisualRoot/Head" unique_id=880112241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.07, 0.04, -0.16)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="EyeR" type="MeshInstance3D" parent="VisualRoot/Head" unique_id=880112242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07, 0.04, -0.16)
+mesh = SubResource("SphereMesh_eye")
+
+[node name="ArmLeft" type="Node3D" parent="VisualRoot" unique_id=880112243]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.34, 1.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRoot/ArmLeft" unique_id=880112244]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_limb")
+
+[node name="ArmRight" type="Node3D" parent="VisualRoot" unique_id=880112245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.34, 1.25, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRoot/ArmRight" unique_id=880112246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.25, 0)
+mesh = SubResource("BoxMesh_limb")
+
+[node name="Weapon" type="MeshInstance3D" parent="VisualRoot/ArmRight" unique_id=880112247]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, -0.45, -0.3)
+mesh = SubResource("BoxMesh_weapon")
+
+[node name="LegLeft" type="Node3D" parent="VisualRoot" unique_id=880112248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.15, 0.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRoot/LegLeft" unique_id=880112249]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("BoxMesh_limb")
+
+[node name="LegRight" type="Node3D" parent="VisualRoot" unique_id=880112250]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15, 0.6, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="VisualRoot/LegRight" unique_id=880112251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("BoxMesh_limb")

@@ -1,0 +1,55 @@
+[gd_scene load_steps=4 format=3 uid="uid://bqxcfi8k1ywc1"]
+
+[ext_resource type="PackedScene" uid="uid://g5ab0he3c6n4" path="res://Player.tscn" id="1_player"]
+[ext_resource type="Script" uid="uid://dtupho2an8ir" path="res://LevelBuilder.gd" id="2_builder"]
+[ext_resource type="PackedScene" path="res://PuzzleTerminal.tscn" id="3_puzzle_terminal"]
+[ext_resource type="AudioStream" path="res://assets/sounds/ambient_lofi_loop.wav" id="4_ambient"]
+
+[sub_resource type="ProceduralSkyMaterial" id="GardenSkyMaterial"]
+energy_multiplier = 1.15
+sky_top_color = Color(0.169, 0.227, 0.290, 1)
+sky_horizon_color = Color(0.478, 0.620, 0.694, 1)
+ground_bottom_color = Color(0.16, 0.23, 0.20, 1)
+ground_horizon_color = Color(0.56, 0.66, 0.61, 1)
+sun_angle_max = 12.0
+sun_curve = 0.08
+
+[sub_resource type="Sky" id="GardenSky"]
+sky_material = SubResource("GardenSkyMaterial")
+
+[sub_resource type="Environment" id="Environment_dungeon"]
+background_mode = 2
+sky = SubResource("GardenSky")
+ambient_light_source = 3
+ambient_light_color = Color(0.478, 0.620, 0.694, 1)
+ambient_light_energy = 0.8
+fog_enabled = true
+fog_light_color = Color(0.478, 0.620, 0.694, 1)
+fog_density = 0.016
+fog_aerial_perspective = 0.4
+fog_sky_affect = 0.6
+tonemap_exposure = 1.05
+
+[node name="MainLevel" type="Node3D" unique_id=1353054545]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=486886631]
+environment = SubResource("Environment_dungeon")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=217324688]
+transform = Transform3D(0.8253356, 0.44229966, -0.3509874, 0, 0.62161, 0.7833269, 0.5646425, -0.6465076, 0.51303685, 0, 0, 0)
+light_color = Color(1.0, 0.93, 0.77, 1)
+light_energy = 1.35
+shadow_enabled = true
+sky_mode = 0
+
+[node name="Player" parent="." unique_id=1035226865 instance=ExtResource("1_player")]
+
+[node name="LevelBuilder" type="Node3D" parent="." unique_id=457923122]
+script = ExtResource("2_builder")
+puzzle_scene = ExtResource("3_puzzle_terminal")
+
+[node name="AmbientMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ambient")
+autoplay = true
+bus = &"Music"
+volume_db = -5.0
