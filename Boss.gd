@@ -5,15 +5,15 @@ class_name Boss
 
 enum BossState { SLEEP, PATROL, CHASE, SLAM, CHARGE, HURT, DEAD }
 
-@export var max_hp: float = 240.0
-@export var speed: float = 2.4
-@export var charge_speed: float = 5.2
-@export var slam_damage: float = 28.0
-@export var slam_range: float = 3.2
+@export var max_hp: float = 450.0
+@export var speed: float = 1.8
+@export var charge_speed: float = 4.8
+@export var slam_damage: float = 45.0
+@export var slam_range: float = 3.8
 @export var detection_range: float = 14.0
 @export var gravity: float = 9.8
 
-var current_hp: float = 240.0
+var current_hp: float = 450.0
 var current_state: BossState = BossState.SLEEP
 var _action_timer: float = 0.0
 var _charge_timer: float = 0.0
@@ -141,19 +141,19 @@ func _execute_slam() -> void:
 	velocity.z = 0.0
 	_action_timer = 2.0
 
-	# AOE ground telegraph indicator mesh
+	# AOE ground telegraph indicator mesh: 1-second pink warning circle
 	var aoe_indicator := MeshInstance3D.new()
 	aoe_indicator.name = "SlamTelegraph"
 	var disk := CylinderMesh.new()
-	disk.top_radius = slam_range * 1.25
-	disk.bottom_radius = slam_range * 1.25
+	disk.top_radius = slam_range * 1.35
+	disk.bottom_radius = slam_range * 1.35
 	disk.height = 0.03
 	aoe_indicator.mesh = disk
 	var disk_mat := StandardMaterial3D.new()
-	disk_mat.albedo_color = Color(0.95, 0.25, 0.35, 0.4) # Smoky rose / danger red
+	disk_mat.albedo_color = Color(0.851, 0.541, 0.612, 0.55) # Pastel pink #D98A9C
 	disk_mat.emission_enabled = true
-	disk_mat.emission = Color(1.0, 0.2, 0.3)
-	disk_mat.emission_energy_multiplier = 2.5
+	disk_mat.emission = Color(0.95, 0.45, 0.65) # Luminous pink warning
+	disk_mat.emission_energy_multiplier = 3.2
 	disk_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	disk_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	aoe_indicator.material_override = disk_mat
@@ -161,29 +161,29 @@ func _execute_slam() -> void:
 	aoe_indicator.scale = Vector3(0.05, 1.0, 0.05)
 	add_child(aoe_indicator)
 
-	# Heavy Slam Animation with visual warning
+	# Heavy Slam Animation with exactly 1.0-second pink warning circle
 	var slam_tween: Tween = create_tween()
-	# Raise both arms high & expand telegraph warning zone
+	# Raise both arms high & expand 1.0s pink warning circle
 	slam_tween.set_parallel(true)
-	slam_tween.tween_property(arm_left, "rotation:x", -PI * 0.75, 0.45)
-	slam_tween.tween_property(arm_right, "rotation:x", -PI * 0.75, 0.45)
-	slam_tween.tween_property(aoe_indicator, "scale", Vector3.ONE, 0.45).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	# Slam down hard
+	slam_tween.tween_property(arm_left, "rotation:x", -PI * 0.85, 1.0)
+	slam_tween.tween_property(arm_right, "rotation:x", -PI * 0.85, 1.0)
+	slam_tween.tween_property(aoe_indicator, "scale", Vector3.ONE, 1.0).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	# Slam down hard after exactly 1.0s warning
 	slam_tween.chain().set_parallel(true)
-	slam_tween.tween_property(arm_left, "rotation:x", PI * 0.35, 0.15).set_trans(Tween.TRANS_QUAD)
-	slam_tween.tween_property(arm_right, "rotation:x", PI * 0.35, 0.15).set_trans(Tween.TRANS_QUAD)
+	slam_tween.tween_property(arm_left, "rotation:x", PI * 0.38, 0.16).set_trans(Tween.TRANS_QUAD)
+	slam_tween.tween_property(arm_right, "rotation:x", PI * 0.38, 0.16).set_trans(Tween.TRANS_QUAD)
 	slam_tween.chain().tween_callback(func() -> void:
 		_on_slam_hit()
-		disk_mat.albedo_color = Color(1.0, 0.85, 0.4, 0.8) # Bright impact flash
+		disk_mat.albedo_color = Color(1.0, 0.95, 0.6, 0.9) # Bright gold/white impact shockwave
 	)
 	# Dissolve telegraph
-	slam_tween.chain().tween_property(aoe_indicator, "scale", Vector3(1.2, 1.0, 1.2), 0.12)
+	slam_tween.chain().tween_property(aoe_indicator, "scale", Vector3(1.25, 1.0, 1.25), 0.14)
 	slam_tween.chain().tween_property(disk_mat, "albedo_color:a", 0.0, 0.15)
 	slam_tween.chain().tween_callback(aoe_indicator.queue_free)
 	# Return to idle
 	slam_tween.chain().set_parallel(true)
-	slam_tween.tween_property(arm_left, "rotation:x", 0.0, 0.3)
-	slam_tween.tween_property(arm_right, "rotation:x", 0.0, 0.3)
+	slam_tween.tween_property(arm_left, "rotation:x", 0.0, 0.35)
+	slam_tween.tween_property(arm_right, "rotation:x", 0.0, 0.35)
 	slam_tween.chain().tween_callback(func() -> void: current_state = BossState.CHASE)
 
 func _on_slam_hit() -> void:
@@ -279,9 +279,9 @@ func _flash_red() -> void:
 		var mat: StandardMaterial3D = body_mesh.get_active_material(0) as StandardMaterial3D
 		if mat != null:
 			var orig: Color = mat.albedo_color
-			mat.albedo_color = Color(1.0, 0.1, 0.1)
+			mat.albedo_color = Color(1.0, 0.98, 0.85) # Brilliant white-gold damage flash
 			var flash: Tween = create_tween()
-			flash.tween_property(mat, "albedo_color", orig, 0.18)
+			flash.tween_property(mat, "albedo_color", orig, 0.16)
 
 func _update_hp_display() -> void:
 	if hp_label != null:

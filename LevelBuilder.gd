@@ -53,6 +53,7 @@ const DealAltarScript: GDScript = preload("res://DealAltar.gd")
 const ShadowWispScript: GDScript = preload("res://ShadowWisp.gd")
 const MossArcherScript: GDScript = preload("res://MossArcher.gd")
 const MazeKnightScript: GDScript = preload("res://MazeKnight.gd")
+const DestructiblePropScript: GDScript = preload("res://DestructibleProp.gd")
 
 @export_group("Colors")
 # 60% — Основной цвет (Зеленый лабиринт):
@@ -741,22 +742,35 @@ func _create_maze_decor_and_coins() -> void:
 		var hash_val: int = abs(c * 7919 + r * 65537) % 100
 
 		if open_neighbors == 1:
-			# Dead end (тупик): spawn glowing mushrooms or collectible coins!
-			if hash_val % 2 == 0:
-				_spawn_glowing_mushrooms(world_pos + Vector3(0.0, 0.0, 0.0))
+			# Dead end / corner: spawn glowing pink/gold mushrooms, shimmering crystals, or vases
+			var prop_choice: int = hash_val % 4
+			if prop_choice == 0:
+				_spawn_glowing_mushrooms(world_pos)
+			elif prop_choice == 1:
+				_spawn_shimmering_crystal(world_pos + Vector3(0.5, 0.0, 0.5))
+			elif prop_choice == 2:
+				_spawn_destructible_vase(world_pos + Vector3(-0.5, 0.0, -0.5))
 			else:
 				_spawn_coin_pickup(world_pos)
 		elif open_neighbors >= 3:
-			# Junction / intersection (стык): cracked stone slabs or delicate flowers
-			if hash_val < 38:
-				_spawn_cracked_stone_slab(world_pos)
-			elif hash_val < 72:
+			# Junction / intersection: destructible vases, crystals, flowers, slabs
+			if hash_val < 25:
+				_spawn_destructible_vase(world_pos + Vector3(1.1, 0.0, -1.1))
+			elif hash_val < 50:
+				_spawn_shimmering_crystal(world_pos + Vector3(-1.1, 0.0, 1.1))
+			elif hash_val < 75:
 				_spawn_flower_bush(world_pos + Vector3(1.1, 0.0, 1.1))
+			else:
+				_spawn_cracked_stone_slab(world_pos)
 		else:
-			# Corridor: sprinkle coins and subtle decorative flower bushes
-			if hash_val < 15:
+			# Corridor: sprinkle vases, crystals, coins, and lavender flower bushes
+			if hash_val < 12:
 				_spawn_coin_pickup(world_pos)
-			elif hash_val > 84:
+			elif hash_val < 22:
+				_spawn_destructible_vase(world_pos + Vector3(0.85, 0.0, 0.0))
+			elif hash_val < 32:
+				_spawn_shimmering_crystal(world_pos + Vector3(-0.85, 0.0, 0.0))
+			elif hash_val > 82:
 				_spawn_flower_bush(world_pos + Vector3(-1.0, 0.0, 0.8))
 
 func _spawn_coin_pickup(pos: Vector3) -> void:
@@ -766,22 +780,37 @@ func _spawn_coin_pickup(pos: Vector3) -> void:
 			(coin as Node3D).position = pos + Vector3(0.0, 0.15, 0.0)
 			_geometry_root.add_child(coin)
 
+func _spawn_destructible_vase(pos: Vector3) -> void:
+	if DestructiblePropScript != null:
+		var vase: Node3D = DestructiblePropScript.new() as Node3D
+		vase.set("prop_type", 0) # VASE
+		vase.position = pos
+		_geometry_root.add_child(vase)
+
+func _spawn_shimmering_crystal(pos: Vector3) -> void:
+	if DestructiblePropScript != null:
+		var crystal: Node3D = DestructiblePropScript.new() as Node3D
+		crystal.set("prop_type", 1) # CRYSTAL
+		crystal.position = pos
+		_geometry_root.add_child(crystal)
+
 func _spawn_glowing_mushrooms(pos: Vector3) -> void:
 	var cluster: Node3D = Node3D.new()
 	cluster.name = "GlowingMushroomCluster"
 	cluster.position = pos
 
-	var is_pink: bool = (randf() > 0.5)
-	var glow_color: Color = Color(0.85, 0.55, 0.65) if is_pink else Color(0.48, 0.88, 0.78)
+	# Pastel Gold (#EED28E) or Dusty Rose/Pink (#D98A9C)
+	var is_gold: bool = (randf() > 0.5)
+	var glow_color: Color = Color(0.933, 0.824, 0.557) if is_gold else Color(0.851, 0.541, 0.612)
 
 	var cap_mat: StandardMaterial3D = StandardMaterial3D.new()
 	cap_mat.albedo_color = glow_color
 	cap_mat.emission_enabled = true
 	cap_mat.emission = glow_color
-	cap_mat.emission_energy_multiplier = 2.2
+	cap_mat.emission_energy_multiplier = 2.4
 
 	var stem_mat: StandardMaterial3D = StandardMaterial3D.new()
-	stem_mat.albedo_color = Color(0.88, 0.90, 0.85)
+	stem_mat.albedo_color = Color(0.90, 0.92, 0.88)
 	stem_mat.roughness = 0.8
 
 	var stem_mesh: CylinderMesh = CylinderMesh.new()
@@ -815,8 +844,8 @@ func _spawn_glowing_mushrooms(pos: Vector3) -> void:
 	var light: OmniLight3D = OmniLight3D.new()
 	light.position = Vector3(0.0, 0.45, 0.0)
 	light.light_color = glow_color
-	light.light_energy = 0.95
-	light.omni_range = 2.4
+	light.light_energy = 1.1
+	light.omni_range = 2.6
 	cluster.add_child(light)
 
 	_geometry_root.add_child(cluster)
@@ -826,11 +855,14 @@ func _spawn_flower_bush(pos: Vector3) -> void:
 	bush.name = "FlowerBush"
 	bush.position = pos
 
+	var is_lavender: bool = (randf() > 0.4)
+	var petal_color: Color = Color(0.722, 0.631, 0.851) if is_lavender else Color(0.949, 0.722, 0.635) # Lavender #B8A1D9 or Peach #F2B8A2
+
 	var flower_mat: StandardMaterial3D = StandardMaterial3D.new()
-	flower_mat.albedo_color = Color(0.784, 0.490, 0.529) # smoky rose #C87D87
+	flower_mat.albedo_color = petal_color
 	flower_mat.emission_enabled = true
-	flower_mat.emission = Color(0.949, 0.722, 0.635) # pastel peach
-	flower_mat.emission_energy_multiplier = 0.3
+	flower_mat.emission = petal_color
+	flower_mat.emission_energy_multiplier = 0.4
 
 	var leaf_mat: StandardMaterial3D = StandardMaterial3D.new()
 	leaf_mat.albedo_color = Color(0.35, 0.52, 0.42)

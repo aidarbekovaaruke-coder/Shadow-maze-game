@@ -78,6 +78,7 @@ var _base_fog_density: float = 0.016
 
 # Procedural animation variables
 var _bob_timer: float = 0.0
+var _idle_breath_timer: float = 0.0
 var _default_cam_pos: Vector3 = Vector3.ZERO
 var _default_weapon_pos: Vector3 = Vector3.ZERO
 var _default_weapon_rot: Vector3 = Vector3.ZERO
@@ -461,6 +462,47 @@ func _spawn_impact_sparks(pos: Vector3, color: Color) -> void:
 	var timer: SceneTreeTimer = get_tree().create_timer(0.4, true, false, true)
 	timer.timeout.connect(sparks.queue_free)
 
+func _spawn_slash_arc() -> void:
+	if camera == null or not is_inside_tree():
+		return
+
+	# Color matched with equipped legendary blade
+	var slash_color: Color = Color(0.66, 0.95, 0.88, 0.9) # Diamond cyan default
+	var manager: Node = get_node_or_null("/root/GameManager")
+	if manager != null and manager.has_method("get_sword_data"):
+		var sword_id: String = manager.get("equipped_sword_id") if "equipped_sword_id" in manager else "diamond"
+		var s_data: Dictionary = manager.call("get_sword_data", sword_id)
+		slash_color = s_data.get("color", slash_color)
+
+	var arc_root := Node3D.new()
+	arc_root.name = "SwordSlashArc"
+	camera.add_child(arc_root)
+	arc_root.position = Vector3(0.08, -0.05, -0.75)
+	arc_root.rotation_degrees = Vector3(15.0, -10.0, -35.0)
+
+	var arc_mesh := MeshInstance3D.new()
+	var torus := TorusMesh.new()
+	torus.inner_radius = 0.42
+	torus.outer_radius = 0.58
+	torus.rings = 16
+	torus.ring_segments = 8
+	arc_mesh.mesh = torus
+
+	var mat := StandardMaterial3D.new()
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.albedo_color = Color(slash_color.r, slash_color.g, slash_color.b, 0.85)
+	arc_mesh.material_override = mat
+	arc_root.add_child(arc_mesh)
+
+	arc_root.scale = Vector3(0.4, 0.4, 0.4)
+	var slash_tw: Tween = create_tween()
+	slash_tw.set_parallel(true)
+	slash_tw.tween_property(arc_root, "scale", Vector3(1.15, 1.15, 1.15), 0.16).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	slash_tw.tween_property(arc_root, "rotation_degrees:z", 55.0, 0.16)
+	slash_tw.tween_property(mat, "albedo_color:a", 0.0, 0.16)
+	slash_tw.chain().tween_callback(arc_root.queue_free)
+
 var _hud_signals_connected: bool = false
 
 func _connect_hud_signals() -> void:
@@ -721,7 +763,7 @@ func _update_energy_hud(display_range: float, energy_ratio: float) -> void:
 			energy_label.modulate = Color(0.95, 0.48, 0.55)
 
 func _process_procedural_animations(delta: float, direction: Vector3) -> void:
-	# Head bobbing
+	# Head bobbing & Idle breathing
 	var speed_2d: float = Vector2(velocity.x, velocity.z).length()
 	if is_on_floor() and speed_2d > 0.2:
 		var freq: float = 14.0 if is_sprinting else 9.0
@@ -733,13 +775,16 @@ func _process_procedural_animations(delta: float, direction: Vector3) -> void:
 			camera.position.x = _default_cam_pos.x + cos(_bob_timer * 0.5) * amp_x
 	else:
 		_bob_timer = 0.0
+		_idle_breath_timer += delta * 2.2
 		if camera != null:
-			camera.position = camera.position.lerp(_default_cam_pos, 8.0 * delta)
+			var breath_offset: float = sin(_idle_breath_timer) * 0.012
+			camera.position = camera.position.lerp(_default_cam_pos + Vector3(0.0, breath_offset, 0.0), 8.0 * delta)
 
-	# Weapon sway
+	# Weapon sway & Idle breathing
 	if weapon_holder != null and (_attack_tween == null or not _attack_tween.is_running()):
 		_weapon_sway_target = _weapon_sway_target.lerp(Vector2.ZERO, 6.0 * delta)
-		var target_pos: Vector3 = _default_weapon_pos + Vector3(_weapon_sway_target.x, _weapon_sway_target.y, 0.0)
+		var breath_w_offset: float = sin(_idle_breath_timer * 1.1) * 0.008
+		var target_pos: Vector3 = _default_weapon_pos + Vector3(_weapon_sway_target.x, _weapon_sway_target.y + breath_w_offset, 0.0)
 		weapon_holder.position = weapon_holder.position.lerp(target_pos, 8.0 * delta)
 		weapon_holder.rotation = weapon_holder.rotation.lerp(_default_weapon_rot, 8.0 * delta)
 
@@ -756,6 +801,7 @@ func _attack_melee() -> void:
 	attack_cooldown = 0.42
 	current_energy = maxf(0.0, current_energy - energy_drain_attack)
 	play_sfx(SFX_SWING, randf_range(0.96, 1.05), 1.0)
+	_spawn_slash_arc()
 
 	# Melee slash animation on weapon_holder
 	if weapon_holder != null:
@@ -769,7 +815,7 @@ func _attack_melee() -> void:
 		# Return to rest
 		_attack_tween.tween_property(weapon_holder, "rotation", _default_weapon_rot, 0.22)
 
-	# Hit detection: Raycast + Proximity check
+	# Hit detection: Raycast + Proximity check on enemies & destructibles
 	var hit: bool = false
 	var hit_pos: Vector3 = global_position - global_transform.basis.z * 1.8
 	attack_ray.target_position = Vector3(0.0, 0.0, -melee_range)
@@ -781,18 +827,19 @@ func _attack_melee() -> void:
 			target.call("take_damage", melee_damage)
 			hit = true
 
-	# Also check nearby enemies in front if ray missed slightly
+	# Proximity check if raycast missed slightly
 	if not hit:
-		var enemies: Array[Node] = get_tree().get_nodes_in_group("enemies")
-		for e: Node in enemies:
-			if e is Node3D:
-				var to_enemy: Vector3 = (e as Node3D).global_position - global_position
-				if to_enemy.length() <= melee_range * 1.15:
+		var potential_targets: Array[Node] = get_tree().get_nodes_in_group("enemies")
+		potential_targets.append_array(get_tree().get_nodes_in_group("destructibles"))
+		for t: Node in potential_targets:
+			if t is Node3D:
+				var to_t: Vector3 = (t as Node3D).global_position - global_position
+				if to_t.length() <= melee_range * 1.25:
 					var forward: Vector3 = -global_transform.basis.z
-					if forward.dot(to_enemy.normalized()) > 0.4:
-						if e.has_method("take_damage"):
-							hit_pos = (e as Node3D).global_position
-							e.call("take_damage", melee_damage)
+					if forward.dot(to_t.normalized()) > 0.35:
+						if t.has_method("take_damage"):
+							hit_pos = (t as Node3D).global_position
+							t.call("take_damage", melee_damage)
 							hit = true
 							break
 
@@ -800,8 +847,8 @@ func _attack_melee() -> void:
 		play_sfx(SFX_HIT, randf_range(0.96, 1.06), 2.0)
 		trigger_hitstop(0.04)
 		apply_screen_shake(0.35)
-		_spawn_impact_sparks(hit_pos, Color(0.66, 0.88, 0.78))
-		_flash_crosshair(Color(1.0, 0.2, 0.2))
+		_spawn_impact_sparks(hit_pos, Color(1.0, 0.95, 0.65)) # Brilliant white-gold impact sparks
+		_flash_crosshair(Color(1.0, 0.9, 0.4))
 
 func _attack_pistol() -> void:
 	attack_cooldown = 0.24

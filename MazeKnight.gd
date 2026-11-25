@@ -6,16 +6,16 @@ class_name MazeKnight
 
 enum State { PATROL, CHASE, ATTACK, RECOVERY, HURT, DEAD }
 
-@export var max_hp: float = 85.0
-@export var patrol_speed: float = 1.4
-@export var chase_speed: float = 2.5
-@export var attack_damage: float = 24.0
-@export var attack_range: float = 2.2
-@export var detection_range: float = 11.0
+@export var max_hp: float = 160.0
+@export var patrol_speed: float = 1.6
+@export var chase_speed: float = 3.0
+@export var attack_damage: float = 34.0
+@export var attack_range: float = 2.4
+@export var detection_range: float = 12.0
 @export var attack_interval: float = 2.2
 @export var gravity: float = 9.8
 
-var current_hp: float = 85.0
+var current_hp: float = 160.0
 var current_state: State = State.PATROL
 var _attack_timer: float = 0.0
 var _recovery_timer: float = 0.0
@@ -268,15 +268,21 @@ func take_damage(amount: float) -> void:
 	current_hp = maxf(0.0, current_hp - final_dmg)
 	_hp_label.text = "Knight: %d/%d" % [int(ceil(current_hp)), int(max_hp)]
 
-	# Hurt flash
+	# Hurt flash (Brilliant White-Gold on clean hit)
 	if _body_mesh != null:
 		var mat: StandardMaterial3D = _body_mesh.material_override as StandardMaterial3D
 		if mat != null:
-			mat.albedo_color = Color(1.0, 0.2, 0.2)
+			mat.albedo_color = Color(1.0, 0.98, 0.85)
 			var fl: Tween = create_tween()
-			fl.tween_property(mat, "albedo_color", Color(0.18, 0.22, 0.28), 0.18)
+			fl.tween_property(mat, "albedo_color", Color(0.18, 0.22, 0.28), 0.16)
 
-	_hurt_timer = 0.2
+	if _player != null:
+		var knock: Vector3 = (global_position - _player.global_position).normalized()
+		knock.y = 0.0
+		velocity.x = knock.x * 4.2
+		velocity.z = knock.z * 4.2
+
+	_hurt_timer = 0.22
 	current_state = State.HURT
 
 	if current_hp <= 0.0:

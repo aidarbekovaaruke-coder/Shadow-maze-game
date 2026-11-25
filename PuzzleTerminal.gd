@@ -178,15 +178,15 @@ func _build_interface() -> void:
 	_title_label = Label.new()
 	_title_label.text = "❖ АЛТАРЬ ГОЛОВОЛОМКИ %d ❖" % puzzle_id
 	_title_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_title_label.add_theme_font_size_override("font_size", 20)
+	_title_label.add_theme_font_size_override("font_size", 24)
 	_title_label.modulate = Color(0.66, 0.88, 0.78)
 	layout.add_child(_title_label)
 
 	_instruction_label = Label.new()
 	_instruction_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_instruction_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_instruction_label.add_theme_font_size_override("font_size", 13)
-	_instruction_label.modulate = Color(0.92, 0.94, 0.96, 0.9)
+	_instruction_label.add_theme_font_size_override("font_size", 19)
+	_instruction_label.modulate = Color(0.92, 0.94, 0.96, 0.95)
 	layout.add_child(_instruction_label)
 
 	_puzzle_container = VBoxContainer.new()
@@ -197,12 +197,13 @@ func _build_interface() -> void:
 	_feedback = Label.new()
 	_feedback.name = "FeedbackLabel"
 	_feedback.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_feedback.add_theme_font_size_override("font_size", 15)
+	_feedback.add_theme_font_size_override("font_size", 19)
 	layout.add_child(_feedback)
 
 	_hint_label = Label.new()
 	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_hint_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_hint_label.add_theme_font_size_override("font_size", 18)
 	_hint_label.visible = false
 	_hint_label.modulate = Color(0.96, 0.85, 0.62)
 	layout.add_child(_hint_label)
@@ -213,12 +214,14 @@ func _build_interface() -> void:
 
 	_hint_button = Button.new()
 	_hint_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_hint_button.add_theme_font_size_override("font_size", 18)
 	_hint_button.text = "ПОДСКАЗКА (-35 Энергии)"
 	_hint_button.pressed.connect(_use_hint)
 	action_row.add_child(_hint_button)
 
 	var close_button := Button.new()
 	close_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	close_button.add_theme_font_size_override("font_size", 18)
 	close_button.text = "ЗАКРЫТЬ"
 	close_button.pressed.connect(close_terminal)
 	action_row.add_child(close_button)

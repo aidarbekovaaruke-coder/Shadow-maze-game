@@ -4,9 +4,9 @@ class_name SwordPreview
 ## Rotates the showcased legendary weapon 360 degrees smoothly with gentle bobbing.
 ## Seamlessly displays the 3D Diamond Sword model or custom elemental sword textures.
 
-@export var rotation_speed: float = 0.95
-@export var bob_amplitude: float = 0.03
-@export var bob_frequency: float = 2.0
+@export var rotation_speed: float = 1.1
+@export var bob_amplitude: float = 0.065
+@export var bob_frequency: float = 2.4
 
 var _time: float = 0.0
 var _base_y: float = 0.0

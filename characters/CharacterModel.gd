@@ -8,8 +8,8 @@ class_name CharacterModel
 @export var character_title: String = "The Lightbearer"
 @export var character_quote: String = "«Let the lantern guide us through the darkness...»"
 
-@export var breathing_speed: float = 2.0
-@export var breathing_intensity: float = 0.015
+@export var breathing_speed: float = 2.4
+@export var breathing_intensity: float = 0.035
 @export var auto_rotate: bool = false
 @export var rotation_speed: float = 0.85
 

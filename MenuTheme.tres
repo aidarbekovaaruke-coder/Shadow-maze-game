@@ -1,6 +1,8 @@
 [gd_resource type="Theme" format=3 uid="uid://c7p8l8cg1hp50"]
 
 [ext_resource type="FontFile" uid="uid://cn0o8xioy2joj" path="res://assets/fonts/pixel_font.ttf" id="1_pixel_font"]
+[ext_resource type="FontFile" uid="uid://cm170kut6hrsk" path="res://assets/fonts/serif_font.ttf" id="2_serif_font"]
+[ext_resource type="FontFile" uid="uid://ihtv7djcomqk" path="res://assets/fonts/serif_font_bold.ttf" id="3_serif_bold"]
 
 [sub_resource type="StyleBoxFlat" id="ButtonDisabled"]
 content_margin_left = 12.0
@@ -117,12 +119,14 @@ shadow_color = Color(0.50, 0.69, 0.61, 0.4)
 shadow_size = 4
 
 [resource]
-default_font = ExtResource("1_pixel_font")
-default_font_size = 13
+default_font = ExtResource("2_serif_font")
+default_font_size = 18
 Button/colors/font_color = Color(0.957, 0.929, 0.894, 1)
 Button/colors/font_disabled_color = Color(0.45, 0.52, 0.6, 0.8)
 Button/colors/font_hover_color = Color(1, 1, 1, 1)
 Button/colors/font_pressed_color = Color(0.85, 0.92, 0.96, 1)
+Button/fonts/font = ExtResource("2_serif_font")
+Button/font_sizes/font_size = 18
 Button/styles/disabled = SubResource("ButtonDisabled")
 Button/styles/hover = SubResource("ButtonHover")
 Button/styles/normal = SubResource("ButtonNormal")
@@ -131,7 +135,12 @@ Label/colors/font_color = Color(0.95, 0.97, 0.96, 1)
 Label/colors/font_shadow_color = Color(0.04, 0.08, 0.06, 0.7)
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
+Label/fonts/font = ExtResource("2_serif_font")
+Label/font_sizes/font_size = 18
 Panel/styles/panel = SubResource("PanelContainerStyle")
 PanelContainer/styles/panel = SubResource("PanelContainerStyle")
 ProgressBar/styles/background = SubResource("ProgressBarBg")
 ProgressBar/styles/fill = SubResource("ProgressBarFill")
+PrimaryButton/base_type = &"Button"
+PrimaryButton/fonts/font = ExtResource("1_pixel_font")
+PrimaryButton/font_sizes/font_size = 20

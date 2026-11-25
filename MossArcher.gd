@@ -6,16 +6,16 @@ class_name MossArcher
 
 enum State { PATROL, KITE, ATTACK, HURT, DEAD }
 
-@export var max_hp: float = 45.0
-@export var move_speed: float = 2.2
-@export var keep_distance_min: float = 4.2
-@export var keep_distance_max: float = 8.5
-@export var shoot_interval: float = 2.4
-@export var trap_interval: float = 7.0
-@export var detection_range: float = 12.0
+@export var max_hp: float = 85.0
+@export var move_speed: float = 3.2
+@export var keep_distance_min: float = 5.0
+@export var keep_distance_max: float = 9.0
+@export var shoot_interval: float = 2.2
+@export var trap_interval: float = 6.5
+@export var detection_range: float = 13.0
 @export var gravity: float = 9.8
 
-var current_hp: float = 45.0
+var current_hp: float = 85.0
 var current_state: State = State.PATROL
 var _shoot_timer: float = 1.0
 var _trap_timer: float = 3.0
@@ -306,7 +306,7 @@ func _spawn_energy_sphere() -> void:
 	sphere.body_entered.connect(func(body: Node) -> void:
 		if body is Player or body.is_in_group("player"):
 			if body.has_method("take_damage"):
-				body.call("take_damage", 14.0)
+				body.call("take_damage", 22.0)
 			sphere_tween.kill()
 			sphere.queue_free()
 		elif body is StaticBody3D or body is CSGBox3D:
@@ -364,19 +364,19 @@ func take_damage(amount: float) -> void:
 	current_hp = maxf(0.0, current_hp - amount)
 	_hp_label.text = "Archer: %d/%d" % [int(ceil(current_hp)), int(max_hp)]
 
-	# Flash hurt
+	# Brilliant White-Gold Flash
 	if _body_mesh != null:
 		var mat: StandardMaterial3D = _body_mesh.material_override as StandardMaterial3D
 		if mat != null:
-			mat.albedo_color = Color(1.0, 0.2, 0.2)
+			mat.albedo_color = Color(1.0, 0.96, 0.82)
 			var fl: Tween = create_tween()
-			fl.tween_property(mat, "albedo_color", Color(0.23, 0.32, 0.28), 0.18)
+			fl.tween_property(mat, "albedo_color", Color(0.23, 0.32, 0.28), 0.16)
 
 	if _player != null:
 		var knock: Vector3 = (global_position - _player.global_position).normalized()
 		knock.y = 0.0
-		velocity.x = knock.x * 4.0
-		velocity.z = knock.z * 4.0
+		velocity.x = knock.x * 5.8
+		velocity.z = knock.z * 5.8
 
 	_hurt_timer = 0.25
 	current_state = State.HURT

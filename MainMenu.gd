@@ -540,7 +540,7 @@ func _populate_sword_cards() -> void:
 		var name_lbl: Label = Label.new()
 		name_lbl.text = s_name
 		name_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_lbl.add_theme_font_size_override("font_size", 12)
+		name_lbl.add_theme_font_size_override("font_size", 18)
 		name_lbl.modulate = s_color.lerp(Color.WHITE, 0.35)
 		name_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox.add_child(name_lbl)
@@ -549,8 +549,8 @@ func _populate_sword_cards() -> void:
 		var desc_lbl: Label = Label.new()
 		desc_lbl.text = s_desc
 		desc_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		desc_lbl.add_theme_font_size_override("font_size", 9)
-		desc_lbl.modulate = Color(0.75, 0.86, 0.82, 0.85)
+		desc_lbl.add_theme_font_size_override("font_size", 16)
+		desc_lbl.modulate = Color(0.75, 0.86, 0.82, 0.9)
 		desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		vbox.add_child(desc_lbl)
 
@@ -562,7 +562,7 @@ func _populate_sword_cards() -> void:
 		# 4. Price tag at the bottom
 		var price_lbl: Label = Label.new()
 		price_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		price_lbl.add_theme_font_size_override("font_size", 12)
+		price_lbl.add_theme_font_size_override("font_size", 18)
 		if is_equipped:
 			price_lbl.text = TEXT_RU["equipped"] if is_ru else TEXT_EN["equipped"]
 			price_lbl.modulate = Color(0.50, 0.88, 0.72, 1.0)
@@ -576,8 +576,8 @@ func _populate_sword_cards() -> void:
 
 		# 5. Action Button
 		var btn: Button = Button.new()
-		btn.custom_minimum_size = Vector2(0, 36)
-		btn.add_theme_font_size_override("font_size", 11)
+		btn.custom_minimum_size = Vector2(0, 38)
+		btn.add_theme_font_size_override("font_size", 16)
 
 		if is_equipped:
 			btn.text = TEXT_RU["equipped"] if is_ru else TEXT_EN["equipped"]
@@ -979,20 +979,20 @@ func _populate_trophies() -> void:
 
 	var rank_label: Label = Label.new()
 	rank_label.text = texts["current_league"] % [cur_rank_name, cur_rank_id]
-	rank_label.add_theme_font_size_override("font_size", 15)
+	rank_label.add_theme_font_size_override("font_size", 20)
 	rank_label.add_theme_color_override("font_color", cur_rank_color)
 	rank_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top_row.add_child(rank_label)
 
 	var trophy_counter: Label = Label.new()
 	trophy_counter.text = texts["current_trophies"] % cur_trophies
-	trophy_counter.add_theme_font_size_override("font_size", 16)
+	trophy_counter.add_theme_font_size_override("font_size", 20)
 	trophy_counter.add_theme_color_override("font_color", Color(0.96, 0.82, 0.45))
 	top_row.add_child(trophy_counter)
 
 	# Progress bar towards next league
 	var pbar: ProgressBar = ProgressBar.new()
-	pbar.custom_minimum_size = Vector2(0, 16)
+	pbar.custom_minimum_size = Vector2(0, 18)
 	pbar.show_percentage = false
 	if cur_rank_id < 5:
 		pbar.min_value = cur_min
@@ -1005,7 +1005,7 @@ func _populate_trophies() -> void:
 	header_vbox.add_child(pbar)
 
 	var progress_sub: Label = Label.new()
-	progress_sub.add_theme_font_size_override("font_size", 11)
+	progress_sub.add_theme_font_size_override("font_size", 16)
 	progress_sub.add_theme_color_override("font_color", Color(0.72, 0.78, 0.82))
 	if cur_rank_id < 5:
 		var needed: int = maxi(0, next_min - cur_trophies)
@@ -1018,7 +1018,7 @@ func _populate_trophies() -> void:
 	if cur_trophies >= 300:
 		var risk_lbl: Label = Label.new()
 		risk_lbl.text = texts["risk_warning"]
-		risk_lbl.add_theme_font_size_override("font_size", 11)
+		risk_lbl.add_theme_font_size_override("font_size", 16)
 		risk_lbl.add_theme_color_override("font_color", Color(0.95, 0.62, 0.62))
 		header_vbox.add_child(risk_lbl)
 
@@ -1028,7 +1028,7 @@ func _populate_trophies() -> void:
 	var divider: Label = Label.new()
 	divider.text = "══════ 🏆 ЭТАПЫ ДОРОГИ ИССЛЕДОВАТЕЛЯ 🏆 ══════" if lang == "RU" else "══════ 🏆 LEAGUES & MILESTONES 🏆 ══════"
 	divider.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	divider.add_theme_font_size_override("font_size", 12)
+	divider.add_theme_font_size_override("font_size", 16)
 	divider.add_theme_color_override("font_color", Color(0.58, 0.68, 0.64))
 	trophies_list.add_child(divider)
 
@@ -1067,7 +1067,7 @@ func _populate_trophies() -> void:
 
 		# Rank number badge
 		var badge: PanelContainer = PanelContainer.new()
-		badge.custom_minimum_size = Vector2(44, 44)
+		badge.custom_minimum_size = Vector2(48, 48)
 		var b_style: StyleBoxFlat = StyleBoxFlat.new()
 		b_style.bg_color = Color(0.15, 0.20, 0.24, 0.9) if is_unlocked else Color(0.09, 0.11, 0.13, 0.8)
 		b_style.border_width_left = 1
@@ -1084,7 +1084,7 @@ func _populate_trophies() -> void:
 		badge_lbl.text = "R%d" % r_id
 		badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		badge_lbl.add_theme_font_size_override("font_size", 14)
+		badge_lbl.add_theme_font_size_override("font_size", 18)
 		badge_lbl.add_theme_color_override("font_color", r_color)
 		badge.add_child(badge_lbl)
 		card_hbox.add_child(badge)
@@ -1097,20 +1097,20 @@ func _populate_trophies() -> void:
 
 		var title_lbl: Label = Label.new()
 		title_lbl.text = "%s (%d 🏆)" % [r_name, r_min]
-		title_lbl.add_theme_font_size_override("font_size", 13)
+		title_lbl.add_theme_font_size_override("font_size", 18)
 		title_lbl.add_theme_color_override("font_color", r_color if is_unlocked else Color(0.65, 0.68, 0.70))
 		info_vbox.add_child(title_lbl)
 
 		var reward_lbl: Label = Label.new()
 		reward_lbl.text = "🎁 %s" % r_title
-		reward_lbl.add_theme_font_size_override("font_size", 11)
+		reward_lbl.add_theme_font_size_override("font_size", 18)
 		reward_lbl.add_theme_color_override("font_color", Color(0.95, 0.85, 0.6) if is_unlocked else Color(0.55, 0.58, 0.60))
 		info_vbox.add_child(reward_lbl)
 
 		var desc_lbl: Label = Label.new()
 		desc_lbl.text = r_desc
-		desc_lbl.add_theme_font_size_override("font_size", 10)
-		desc_lbl.add_theme_color_override("font_color", Color(0.70, 0.75, 0.78, 0.85) if is_unlocked else Color(0.45, 0.48, 0.50))
+		desc_lbl.add_theme_font_size_override("font_size", 16)
+		desc_lbl.add_theme_color_override("font_color", Color(0.70, 0.75, 0.78, 0.9) if is_unlocked else Color(0.45, 0.48, 0.50))
 		info_vbox.add_child(desc_lbl)
 
 		# Action item

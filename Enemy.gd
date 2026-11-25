@@ -5,16 +5,16 @@ class_name Enemy
 
 enum State { PATROL, CHASE, ATTACK, HURT, DEAD }
 
-@export var max_hp: float = 60.0
-@export var patrol_speed: float = 1.3
-@export var chase_speed: float = 2.8
-@export var attack_damage: float = 15.0
-@export var attack_range: float = 2.0
-@export var detection_range: float = 11.0
+@export var max_hp: float = 90.0
+@export var patrol_speed: float = 1.5
+@export var chase_speed: float = 3.2
+@export var attack_damage: float = 22.0
+@export var attack_range: float = 2.2
+@export var detection_range: float = 12.0
 @export var attack_interval: float = 1.3
 @export var gravity: float = 9.8
 
-var current_hp: float = 60.0
+var current_hp: float = 90.0
 var current_state: State = State.PATROL
 var _attack_timer: float = 0.0
 var _hurt_timer: float = 0.0
@@ -227,9 +227,9 @@ func _flash_red() -> void:
 		var mat: StandardMaterial3D = body_mesh.get_active_material(0) as StandardMaterial3D
 		if mat != null:
 			var orig_color: Color = mat.albedo_color
-			mat.albedo_color = Color(1.0, 0.1, 0.1)
+			mat.albedo_color = Color(1.0, 0.98, 0.85) # Brilliant white-gold flash
 			var flash_tween: Tween = create_tween()
-			flash_tween.tween_property(mat, "albedo_color", orig_color, 0.2)
+			flash_tween.tween_property(mat, "albedo_color", orig_color, 0.16)
 
 func _update_hp_display() -> void:
 	if hp_label != null:

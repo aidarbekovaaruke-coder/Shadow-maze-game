@@ -6,17 +6,19 @@ class_name ShadowWisp
 
 enum WispState { PATROL, CHASE, ATTACK, HURT, DEAD }
 
-@export var max_hp: float = 25.0
-@export var speed: float = 4.2
-@export var attack_damage: float = 8.0
-@export var attack_range: float = 1.6
-@export var detection_range: float = 12.0
-@export var attack_cooldown: float = 1.2
+@export var max_hp: float = 48.0
+@export var speed: float = 5.6
+@export var dive_speed: float = 9.2
+@export var attack_damage: float = 14.0
+@export var attack_range: float = 1.8
+@export var detection_range: float = 13.0
+@export var attack_cooldown: float = 1.4
 
-var current_hp: float = 25.0
+var current_hp: float = 48.0
 var current_state: WispState = WispState.PATROL
 var _time: float = 0.0
 var _attack_timer: float = 0.0
+var _orbit_dir: float = 1.0
 var _player: Node3D = null
 
 var _orb_mesh: MeshInstance3D
@@ -156,30 +158,45 @@ func _process_chase(_delta: float) -> void:
 		_execute_attack()
 		return
 
-	var move_dir: Vector3 = to_player.normalized()
-	velocity.x = move_dir.x * speed
-	velocity.z = move_dir.z * speed
+	# Agile Swarm Orbit: Circle player when in range (2.2m to 5.5m), then dive-bomb
+	if dist > 2.0 and dist <= 5.5 and _attack_timer > 0.3:
+		var tangent: Vector3 = Vector3(-to_player.z, 0.0, to_player.x).normalized() * _orbit_dir
+		var spiral_dir: Vector3 = (tangent * 0.78 + to_player.normalized() * 0.32).normalized()
+		velocity.x = spiral_dir.x * speed
+		velocity.z = spiral_dir.z * speed
+	else:
+		# Sharp direct approach / dive
+		var approach_speed: float = dive_speed if (_attack_timer <= 0.2 and dist <= 4.0) else speed
+		var move_dir: Vector3 = to_player.normalized()
+		velocity.x = move_dir.x * approach_speed
+		velocity.z = move_dir.z * approach_speed
 
 func _execute_attack() -> void:
 	current_state = WispState.ATTACK
 	_attack_timer = attack_cooldown
-	velocity = Vector3.ZERO
+	_orbit_dir = -1.0 if randf() > 0.5 else 1.0
 
-	# Zap flash tween
+	# Sudden high-speed dive-bomb zap
+	if _player != null:
+		var dive_dir: Vector3 = (_player.global_position - global_position).normalized()
+		dive_dir.y = 0.0
+		velocity = dive_dir * dive_speed
+
 	var zap_tween: Tween = create_tween()
-	zap_tween.tween_property(_wisp_light, "light_energy", 5.0, 0.1)
+	zap_tween.tween_property(_wisp_light, "light_energy", 6.5, 0.08)
 	zap_tween.tween_callback(func() -> void:
-		if _player != null and global_position.distance_to(_player.global_position) <= attack_range * 1.3:
+		if _player != null and global_position.distance_to(_player.global_position) <= attack_range * 1.4:
 			if _player.has_method("take_damage"):
 				_player.call("take_damage", attack_damage)
 	)
-	zap_tween.tween_property(_wisp_light, "light_energy", 2.0, 0.2)
+	zap_tween.tween_property(_wisp_light, "light_energy", 2.0, 0.22)
 	zap_tween.tween_callback(func() -> void:
 		current_state = WispState.CHASE
 	)
 
-func _process_attack(_delta: float) -> void:
-	velocity = Vector3.ZERO
+func _process_attack(delta: float) -> void:
+	velocity.x = move_toward(velocity.x, 0.0, 14.0 * delta)
+	velocity.z = move_toward(velocity.z, 0.0, 14.0 * delta)
 
 func take_damage(amount: float) -> void:
 	if current_state == WispState.DEAD or amount <= 0.0:
@@ -188,21 +205,24 @@ func take_damage(amount: float) -> void:
 	current_hp = maxf(0.0, current_hp - amount)
 	_update_hp()
 
-	# Hurt flash
+	# Brilliant White-Gold Damage Flash
 	if _orb_mesh != null:
 		var mat: StandardMaterial3D = _orb_mesh.material_override as StandardMaterial3D
 		if mat != null:
-			mat.albedo_color = Color(1.0, 0.2, 0.2)
+			mat.albedo_color = Color(1.0, 0.98, 0.85)
+			mat.emission = Color(2.5, 2.4, 1.8)
 			var flash: Tween = create_tween()
-			flash.tween_property(mat, "albedo_color", Color(0.72, 0.48, 0.95), 0.18)
+			flash.tween_property(mat, "albedo_color", Color(0.72, 0.48, 0.95), 0.14)
+			flash.parallel().tween_property(mat, "emission", Color(0.75, 0.55, 1.0), 0.14)
 
+	# Knockback
 	if _player != null:
 		var knock: Vector3 = (global_position - _player.global_position).normalized()
 		knock.y = 0.0
-		velocity.x = knock.x * 5.0
-		velocity.z = knock.z * 5.0
+		velocity.x = knock.x * 7.5
+		velocity.z = knock.z * 7.5
 
-	_attack_timer = 0.2
+	_attack_timer = 0.25
 	current_state = WispState.HURT
 
 	if current_hp <= 0.0:
