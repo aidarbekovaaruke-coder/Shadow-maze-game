@@ -257,6 +257,17 @@ offset_bottom = -8.0
 theme = ExtResource("2_menu_theme")
 text = "CLOSE"
 
+[node name="MouseToggleButton" type="Button" parent="HUD" unique_id=827888229]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -315.0
+offset_top = 12.0
+offset_right = -156.0
+offset_bottom = 48.0
+theme = ExtResource("2_menu_theme")
+text = "[TAB] Мышь / Обзор"
+
 [node name="MenuButton" type="Button" parent="HUD" unique_id=827888228]
 anchors_preset = 1
 anchor_left = 1.0

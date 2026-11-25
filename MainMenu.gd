@@ -242,6 +242,13 @@ const TEXT_RU: Dictionary = {
 	"achievements_header": "⚔ ДОСТИЖЕНИЯ И ИСПЫТАНИЯ"
 }
 
+func _enter_tree() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_IN:
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	_hide_all_panels()
@@ -259,6 +266,8 @@ func _ready() -> void:
 		bg_music.play()
 
 func _process(delta: float) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	if character_panel != null and character_panel.visible and character_preview_root != null:
 		character_preview_root.rotate_y(delta * 0.75)
 

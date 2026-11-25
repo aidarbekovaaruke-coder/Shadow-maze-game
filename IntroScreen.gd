@@ -9,9 +9,16 @@ const LOADING_SCENE: String = "res://LoadingScreen.tscn"
 
 var _transitioning: bool = false
 
+func _enter_tree() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	fade_overlay.color.a = 1.0
+
+func _process(_delta: float) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 	# Fade in from black
 	var entrance: Tween = create_tween()

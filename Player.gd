@@ -108,6 +108,14 @@ var _overlay_tween: Tween
 @onready var low_energy_overlay: ColorRect = get_node_or_null("HUD/LowEnergyOverlay") as ColorRect
 @onready var game_over_panel: Panel = $HUD/GameOverPanel
 @onready var restart_button: Button = $HUD/GameOverPanel/RestartButton
+var _mouse_toggle_button: Button = null
+var mouse_toggle_button: Button:
+	get:
+		if _mouse_toggle_button == null and has_node("HUD/MouseToggleButton"):
+			_mouse_toggle_button = get_node_or_null("HUD/MouseToggleButton") as Button
+		return _mouse_toggle_button
+	set(val):
+		_mouse_toggle_button = val
 @onready var menu_button: Button = $HUD/MenuButton
 @onready var inventory_panel: Panel = $HUD/InventoryPanel
 @onready var inventory_button: Button = $HUD/InventoryPanel/InventoryButton
@@ -174,6 +182,10 @@ func _ready() -> void:
 	_update_weapon()
 	_update_inventory()
 	_update_fragment_hud()
+	_update_mouse_hint()
+
+func _exit_tree() -> void:
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func _find_world_environment() -> void:
 	if not is_inside_tree():
@@ -515,6 +527,11 @@ func _connect_hud_signals() -> void:
 			_play_ui_click()
 			_on_restart_pressed()
 		)
+	if mouse_toggle_button != null:
+		mouse_toggle_button.pressed.connect(func() -> void:
+			_play_ui_click()
+			toggle_mouse_mode()
+		)
 	if menu_button != null:
 		menu_button.pressed.connect(func() -> void:
 			_play_ui_click()
@@ -594,12 +611,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 
+	# Mouse mode toggle (TAB, ALT, Tilde)
+	if event is InputEventKey and event.pressed and (event.physical_keycode == KEY_TAB or event.physical_keycode == KEY_ALT or event.physical_keycode == KEY_QUOTELEFT):
+		toggle_mouse_mode()
+		get_viewport().set_input_as_handled()
+		return
+
 	# Mouse look & Weapon sway
-	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
-		_weapon_sway_target = Vector2(-event.relative.x * 0.0006, event.relative.y * 0.0006)
+	if event is InputEventMouseMotion:
+		if _is_mouse_captured or Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT):
+			rotate_y(-event.relative.x * mouse_sensitivity)
+			head.rotate_x(-event.relative.y * mouse_sensitivity)
+			head.rotation.x = clampf(head.rotation.x, deg_to_rad(-85.0), deg_to_rad(85.0))
+			_weapon_sway_target = Vector2(-event.relative.x * 0.0006, event.relative.y * 0.0006)
 	elif event.is_action_pressed("weapon_toggle"):
 		_set_weapon(1 - weapon_mode)
 	elif event.is_action_pressed("attack"):
@@ -608,6 +632,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP or event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
 			_set_weapon(1 - weapon_mode)
 		elif event.button_index == MOUSE_BUTTON_LEFT:
+			if not _is_mouse_captured:
+				# Click on 3D game screen recaptures mouse and swings weapon
+				_is_mouse_captured = true
+				Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+				_update_mouse_hint()
 			_attack()
 
 func _physics_process(delta: float) -> void:
@@ -1074,13 +1103,37 @@ func _update_inventory() -> void:
 		else:
 			inventory_label.text = "Rations: %d\nYour items:\n• %s" % [food_count, "\n• ".join(inventory_items)]
 
+var _is_mouse_captured: bool = true
+
+func toggle_mouse_mode() -> void:
+	if is_dead:
+		_is_mouse_captured = false
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		_update_mouse_hint()
+		return
+	_is_mouse_captured = not _is_mouse_captured
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if _is_mouse_captured else Input.MOUSE_MODE_VISIBLE
+	_update_mouse_hint()
+
+func _update_mouse_hint() -> void:
+	if mouse_toggle_button == null:
+		return
+	var gm: Node = _get_game_manager()
+	var is_ru: bool = (gm == null or str(gm.get("language")) == "RU")
+	if _is_mouse_captured:
+		mouse_toggle_button.text = "[TAB] Мышь: Обзор" if is_ru else "[TAB] Mouse: Look"
+	else:
+		mouse_toggle_button.text = "[TAB] Мышь: Курсор" if is_ru else "[TAB] Mouse: Cursor"
+
 func _on_menu_button_pressed() -> void:
 	_toggle_pause_menu()
 
 func _on_map_close_pressed() -> void:
 	if map_panel != null:
 		map_panel.visible = false
+	_is_mouse_captured = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_update_mouse_hint()
 
 func _toggle_map() -> void:
 	if is_dead or (inventory_panel != null and inventory_panel.visible) or (pause_panel != null and pause_panel.visible):
@@ -1089,9 +1142,12 @@ func _toggle_map() -> void:
 		map_panel.visible = not map_panel.visible
 		if map_panel.visible:
 			velocity = Vector3.ZERO
+			_is_mouse_captured = false
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
+			_is_mouse_captured = true
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_update_mouse_hint()
 
 func _toggle_inventory() -> void:
 	if is_dead or (pause_panel != null and pause_panel.visible):
@@ -1100,14 +1156,19 @@ func _toggle_inventory() -> void:
 		inventory_panel.visible = not inventory_panel.visible
 		if inventory_panel.visible:
 			velocity = Vector3.ZERO
+			_is_mouse_captured = false
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		else:
+			_is_mouse_captured = true
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_update_mouse_hint()
 
 func _on_inventory_button_pressed() -> void:
 	if inventory_panel != null:
 		inventory_panel.visible = false
+	_is_mouse_captured = true
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	_update_mouse_hint()
 
 func _setup_autosave_indicator() -> void:
 	if not has_node("HUD"):
@@ -1354,6 +1415,7 @@ func _setup_pause_panel() -> void:
 
 	pause_quit_btn.pressed.connect(func() -> void:
 		_play_ui_click()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		var gm: Node = _get_game_manager()
 		if gm != null:
 			gm.call("save_game")
@@ -1409,15 +1471,20 @@ func _toggle_pause_menu() -> void:
 		pause_panel.visible = not pause_panel.visible
 		if pause_panel.visible:
 			velocity = Vector3.ZERO
+			_is_mouse_captured = false
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			_refresh_pause_panel_ui()
 		else:
+			_is_mouse_captured = true
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+		_update_mouse_hint()
 
 func _die() -> void:
 	is_dead = true
 	velocity = Vector3.ZERO
+	_is_mouse_captured = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_update_mouse_hint()
 	var manager: Node = _get_game_manager()
 	var lost_coins: int = 0
 	if unbanked_coins > 0 and manager != null:

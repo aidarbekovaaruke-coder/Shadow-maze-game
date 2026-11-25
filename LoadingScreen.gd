@@ -5,9 +5,16 @@ class_name LoadingScreen
 @onready var progress_label: Label = $CenterPanel/ProgressLabel
 @onready var fade_overlay: ColorRect = $FadeOverlay
 
+func _enter_tree() -> void:
+	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	progress_bar.value = 0.0
+
+func _process(_delta: float) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	progress_label.text = "Loading maze... 0%"
 	fade_overlay.color.a = 1.0
 	var entrance_tween: Tween = create_tween()
