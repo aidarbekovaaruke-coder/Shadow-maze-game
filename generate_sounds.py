@@ -6,14 +6,14 @@ import os
 
 SAMPLE_RATE = 44100
 
-def write_wav(filename, samples):
+def write_wav(filename, samples, target_peak=0.95):
     os.makedirs(os.path.dirname(filename), exist_ok=True)
     with wave.open(filename, 'w') as wav:
         wav.setnchannels(1)  # mono
         wav.setsampwidth(2)  # 16-bit
         wav.setframerate(SAMPLE_RATE)
         max_val = max(max(abs(s) for s in samples), 1e-6)
-        scale = 32767.0 * 0.95 / max_val
+        scale = 32767.0 * target_peak / max_val
         raw_bytes = bytearray()
         for s in samples:
             val = int(s * scale)
@@ -22,21 +22,23 @@ def write_wav(filename, samples):
         wav.writeframes(raw_bytes)
 
 def generate_click():
-    # Warm, soft, organic wooden marimba / droplet click. Zero harsh noise, zero high-freq click.
-    duration = 0.09
+    # Warm, soft, organic wooden marimba / water droplet.
+    # Gentle raised cosine attack (4ms) prevents any digital spike or pop.
+    duration = 0.08
     num_samples = int(SAMPLE_RATE * duration)
     samples = []
-    freq = 480.0
+    freq = 420.0  # Warm, grounded pitch (Ab4)
     for i in range(num_samples):
         t = i / SAMPLE_RATE
-        attack = min(1.0, t / 0.0035)
-        decay = math.exp(-t / 0.026)
+        # Smooth raised-cosine attack
+        attack = 0.5 * (1.0 - math.cos(math.pi * min(1.0, t / 0.004)))
+        decay = math.exp(-t / 0.024)
         env = attack * decay
+        # Pure soft fundamental + subtle warm overtone + gentle sub
         tone1 = math.sin(2.0 * math.pi * freq * t)
-        tone2 = 0.22 * math.sin(2.0 * math.pi * (freq * 2.01) * t)
-        tone3 = 0.08 * math.sin(2.0 * math.pi * (freq * 3.0) * t)
-        body = 0.28 * math.sin(2.0 * math.pi * 130.0 * t) * math.exp(-t / 0.018)
-        s = (tone1 + tone2 + tone3) * env * 0.7 + body * attack
+        tone2 = 0.12 * math.sin(2.0 * math.pi * (freq * 2.0) * t)
+        body = 0.20 * math.sin(2.0 * math.pi * 110.0 * t) * math.exp(-t / 0.018)
+        s = (tone1 + tone2) * env + body * env
         samples.append(s)
     return samples
 
@@ -351,10 +353,10 @@ def generate_ambient_lofi():
     return samples
 
 if __name__ == "__main__":
-    write_wav("assets/sounds/ui_click.wav", generate_click())
-    write_wav("assets/sounds/ui_char_select.wav", generate_char_select())
-    write_wav("assets/sounds/ui_toggle.wav", generate_toggle())
-    write_wav("assets/sounds/ui_back.wav", generate_back())
+    write_wav("assets/sounds/ui_click.wav", generate_click(), target_peak=0.45)
+    write_wav("assets/sounds/ui_char_select.wav", generate_char_select(), target_peak=0.55)
+    write_wav("assets/sounds/ui_toggle.wav", generate_toggle(), target_peak=0.50)
+    write_wav("assets/sounds/ui_back.wav", generate_back(), target_peak=0.45)
 
     # Step sounds
     write_wav("assets/sounds/sfx_step_moss_1.wav", generate_moss_step(1))

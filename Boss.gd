@@ -301,6 +301,16 @@ func _die() -> void:
 	hp_label.modulate = Color(1.0, 0.9, 0.2)
 	alert_label.visible = false
 
+	# Calculate Trophy Road Rewards: Boss (+18), Speedrun under 3 min (+10), All 5 fragments (+8)
+	var speed_bonus: int = 0
+	var secrets_bonus: int = 0
+	if _player != null:
+		if _player.get("level_elapsed_time") != null and float(_player.get("level_elapsed_time")) <= 180.0:
+			speed_bonus = 10
+		if int(_player.get("map_fragments")) >= 5:
+			secrets_bonus = 8
+	var trophies_earned: int = 18 + speed_bonus + secrets_bonus
+
 	# Record progress in GameManager
 	var manager: Node = get_node_or_null("/root/GameManager")
 	if manager != null:
@@ -308,13 +318,31 @@ func _die() -> void:
 		manager.call("unlock_achievement", "maze_conqueror")
 		var cur_coins: int = int(manager.get("coins"))
 		manager.set("coins", cur_coins + 150)
+		if manager.has_method("add_trophies"):
+			manager.call("add_trophies", trophies_earned)
 		manager.call("save_game")
 
 	if _player != null:
 		if _player.has_method("restore_energy"):
 			_player.call("restore_energy", 100.0)
+		var is_ru: bool = (manager != null and str(manager.get("language")) == "RU")
+		var victory_msg: String = ""
+		if is_ru:
+			victory_msg = "ПОБЕДА НАД СТРАЖЕМ!\n+18 🏆 Страж"
+			if speed_bonus > 0:
+				victory_msg += " • +10 ⚡ Скорость"
+			if secrets_bonus > 0:
+				victory_msg += " • +8 🧩 Все секреты"
+			victory_msg += "\nИТОГО: +%d 🏆 КУБКОВ (+150 🪙)" % trophies_earned
+		else:
+			victory_msg = "VICTORY! SHADOW GUARDIAN SLAIN!\n+18 🏆 Boss"
+			if speed_bonus > 0:
+				victory_msg += " • +10 ⚡ Speed"
+			if secrets_bonus > 0:
+				victory_msg += " • +8 🧩 All Secrets"
+			victory_msg += "\nTOTAL: +%d 🏆 TROPHIES (+150 🪙)" % trophies_earned
 		if _player.has_method("show_map_message"):
-			_player.call("show_map_message", "VICTORY! SHADOW GUARDIAN DEFEATED!")
+			_player.call("show_map_message", victory_msg)
 
 	# Death animation
 	var death_tween: Tween = create_tween()

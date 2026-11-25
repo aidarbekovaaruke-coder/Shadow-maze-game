@@ -27,6 +27,82 @@ var food_count: int = 1
 var extra_blocks: int = 5
 var unlocked_swords: Array = ["diamond"]
 var equipped_sword: String = "diamond"
+var trophies: int = 0
+var highest_trophies: int = 0
+var claimed_rank_rewards: Array = []
+
+const RANKS_DATA: Array[Dictionary] = [
+	{
+		"id": 1,
+		"min_trophies": 0,
+		"max_trophies": 99,
+		"name_ru": "Блуждающий огонёк",
+		"name_en": "Wandering Wisp",
+		"color": Color(0.92, 0.78, 0.48),
+		"reward_title_ru": "Титул Огонька + 25 🪙",
+		"reward_title_en": "Wisp Title + 25 🪙",
+		"reward_desc_ru": "Базовая золотистая аура искателя и 25 монет",
+		"reward_desc_en": "Basic wisp aura and 25 gold",
+		"coins": 25,
+		"sword_id": ""
+	},
+	{
+		"id": 2,
+		"min_trophies": 100,
+		"max_trophies": 249,
+		"name_ru": "Хранитель мха",
+		"name_en": "Moss Keeper",
+		"color": Color(0.46, 0.76, 0.58),
+		"reward_title_ru": "Амулет Мха + 50 🪙",
+		"reward_title_en": "Moss Charm + 50 🪙",
+		"reward_desc_ru": "Шалфейная аура и 50 монет на снаряжение",
+		"reward_desc_en": "Sage moss aura and 50 gold",
+		"coins": 50,
+		"sword_id": ""
+	},
+	{
+		"id": 3,
+		"min_trophies": 250,
+		"max_trophies": 449,
+		"name_ru": "Теневой следопыт",
+		"name_en": "Shadow Ranger",
+		"color": Color(0.48, 0.65, 0.88),
+		"reward_title_ru": "Руна Теней + 100 🪙",
+		"reward_title_en": "Shadow Rune + 100 🪙",
+		"reward_desc_ru": "Сумеречно-синяя аура и 100 монет",
+		"reward_desc_en": "Twilight shadow aura and 100 gold",
+		"coins": 100,
+		"sword_id": ""
+	},
+	{
+		"id": 4,
+		"min_trophies": 450,
+		"max_trophies": 749,
+		"name_ru": "Изумрудный рыцарь",
+		"name_en": "Emerald Knight",
+		"color": Color(0.24, 0.88, 0.64),
+		"reward_title_ru": "Изумрудный панцирь + 150 🪙",
+		"reward_title_en": "Emerald Carapace + 150 🪙",
+		"reward_desc_ru": "Изумрудная аура рыцаря и 150 монет",
+		"reward_desc_en": "Emerald knight aura and 150 gold",
+		"coins": 150,
+		"sword_id": ""
+	},
+	{
+		"id": 5,
+		"min_trophies": 750,
+		"max_trophies": 99999,
+		"name_ru": "Владыка тумана",
+		"name_en": "Mist Sovereign",
+		"color": Color(0.88, 0.72, 1.0),
+		"reward_title_ru": "Алмазный Клинок + 300 🪙",
+		"reward_title_en": "Diamond Blade + 300 🪙",
+		"reward_desc_ru": "Легендарный меч, перламутровая аура и 300 монет",
+		"reward_desc_en": "Legendary blade, pearlescent aura and 300 gold",
+		"coins": 300,
+		"sword_id": "diamond"
+	}
+]
 
 const SWORDS_ORDER: Array[String] = ["diamond", "flame", "earth", "wind", "water", "dark"]
 
@@ -102,7 +178,73 @@ const SWORDS_DATA: Dictionary = {
 signal language_changed(new_language: String)
 signal sword_equipped_changed(sword_id: String)
 signal coins_changed(new_amount: int)
+signal trophies_changed(new_amount: int, delta: int)
+signal rank_up_achieved(new_rank_id: int, rank_name: String)
 signal autosave_triggered
+
+func get_rank_for_trophies(t_count: int) -> Dictionary:
+	var result: Dictionary = RANKS_DATA[0]
+	for r: Dictionary in RANKS_DATA:
+		if t_count >= int(r["min_trophies"]):
+			result = r
+	return result
+
+func get_current_rank() -> Dictionary:
+	return get_rank_for_trophies(trophies)
+
+func get_next_rank() -> Dictionary:
+	var cur: Dictionary = get_current_rank()
+	var cur_id: int = int(cur["id"])
+	for r: Dictionary in RANKS_DATA:
+		if int(r["id"]) == cur_id + 1:
+			return r
+	return cur
+
+func add_trophies(delta: int) -> void:
+	if delta < 0:
+		# Risk penalty applies only at 300+ trophies
+		if trophies < 300:
+			return
+		trophies = maxi(0, trophies + delta)
+	else:
+		var old_rank: Dictionary = get_current_rank()
+		trophies += delta
+		if trophies > highest_trophies:
+			highest_trophies = trophies
+		var new_rank: Dictionary = get_current_rank()
+		if int(new_rank["id"]) > int(old_rank["id"]):
+			var r_name: String = str(new_rank["name_ru"] if language == "RU" else new_rank["name_en"])
+			rank_up_achieved.emit(int(new_rank["id"]), r_name)
+	trophies_changed.emit(trophies, delta)
+	save_game()
+
+func is_rank_reward_claimed(rank_id: int) -> bool:
+	return claimed_rank_rewards.has(rank_id)
+
+func claim_rank_reward(rank_id: int) -> bool:
+	if claimed_rank_rewards.has(rank_id):
+		return false
+	var target_rank: Dictionary = {}
+	for r: Dictionary in RANKS_DATA:
+		if int(r["id"]) == rank_id:
+			target_rank = r
+			break
+	if target_rank.is_empty():
+		return false
+	if trophies < int(target_rank["min_trophies"]):
+		return false
+	claimed_rank_rewards.append(rank_id)
+	var coin_bonus: int = int(target_rank.get("coins", 0))
+	if coin_bonus > 0:
+		coins += coin_bonus
+		coins_changed.emit(coins)
+	var s_id: String = str(target_rank.get("sword_id", ""))
+	if s_id != "":
+		if not unlocked_swords.has(s_id):
+			unlocked_swords.append(s_id)
+			has_diamond_sword = true
+	save_game()
+	return true
 
 func is_sword_unlocked(sword_id: String) -> bool:
 	return unlocked_swords.has(sword_id)
@@ -158,6 +300,9 @@ func save_game() -> void:
 	config.set_value("progress", "extra_blocks", extra_blocks)
 	config.set_value("progress", "unlocked_swords", unlocked_swords)
 	config.set_value("progress", "equipped_sword", equipped_sword)
+	config.set_value("progress", "trophies", trophies)
+	config.set_value("progress", "highest_trophies", highest_trophies)
+	config.set_value("progress", "claimed_rank_rewards", claimed_rank_rewards)
 	config.set_value("audio", "music_volume", music_volume)
 	config.set_value("audio", "sfx_volume", sfx_volume)
 	config.set_value("audio", "is_muted", is_muted)
@@ -190,6 +335,13 @@ func load_game() -> void:
 	language = str(config.get_value("progress", "language", "EN"))
 	food_count = int(config.get_value("progress", "food_count", 1))
 	extra_blocks = int(config.get_value("progress", "extra_blocks", 5))
+	trophies = maxi(0, int(config.get_value("progress", "trophies", 0)))
+	highest_trophies = maxi(trophies, int(config.get_value("progress", "highest_trophies", trophies)))
+	var loaded_claimed: Variant = config.get_value("progress", "claimed_rank_rewards", [])
+	if loaded_claimed is Array:
+		claimed_rank_rewards = loaded_claimed
+	else:
+		claimed_rank_rewards = []
 	var loaded_swords: Variant = config.get_value("progress", "unlocked_swords", ["diamond"])
 	if loaded_swords is Array:
 		unlocked_swords = loaded_swords

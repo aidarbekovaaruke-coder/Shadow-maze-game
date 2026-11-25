@@ -61,6 +61,8 @@ var current_energy: float = 100.0
 var energy_regen_rate: float = 0.0
 var food_count: int = 1
 var map_fragments: int = 0
+var level_elapsed_time: float = 0.0
+var _rank_aura_mesh: MeshInstance3D = null
 var pistol_bonus_damage: float = 0.0
 var _unlocked_fragment_ids: Array[int] = []
 var jump_requested: bool = false
@@ -182,9 +184,17 @@ func _find_world_environment() -> void:
 			_base_fog_density = _world_environment.environment.fog_density
 
 func _get_game_manager() -> Node:
-	if not is_inside_tree():
-		return null
-	return get_node_or_null("/root/GameManager")
+	if get_parent() != null:
+		var gm2: Node = get_parent().get_node_or_null("GameManager")
+		if gm2 != null:
+			return gm2
+	if is_inside_tree():
+		if get_tree() != null and get_tree().root != null:
+			var gm: Node = get_tree().root.get_node_or_null("GameManager")
+			if gm != null:
+				return gm
+		return get_node_or_null("/root/GameManager")
+	return null
 
 var player_skin: String = "girl"
 var equipped_sword_id: String = "diamond"
@@ -213,6 +223,40 @@ func _load_game_manager_data() -> void:
 				manager.coins_changed.connect(_on_coins_changed)
 	_apply_character_perks()
 	_apply_sword_visuals()
+	_apply_rank_aura()
+	if manager != null and manager.has_signal("trophies_changed"):
+		if not manager.trophies_changed.is_connected(_on_trophies_changed):
+			manager.trophies_changed.connect(_on_trophies_changed)
+
+func _on_trophies_changed(_new_amount: int, _delta: int) -> void:
+	_apply_rank_aura()
+
+func _apply_rank_aura() -> void:
+	var manager: Node = _get_game_manager()
+	if manager == null or not manager.has_method("get_current_rank"):
+		return
+	var rank_data: Dictionary = manager.call("get_current_rank")
+	var aura_color: Color = rank_data.get("color", Color(0.92, 0.78, 0.48))
+	if _rank_aura_mesh == null:
+		_rank_aura_mesh = MeshInstance3D.new()
+		_rank_aura_mesh.name = "RankAuraRing"
+		var torus: TorusMesh = TorusMesh.new()
+		torus.inner_radius = 0.52
+		torus.outer_radius = 0.68
+		torus.rings = 24
+		torus.ring_segments = 16
+		_rank_aura_mesh.mesh = torus
+		_rank_aura_mesh.position = Vector3(0.0, 0.05, 0.0)
+		var mat: StandardMaterial3D = StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color = Color(aura_color.r, aura_color.g, aura_color.b, 0.45)
+		_rank_aura_mesh.material_override = mat
+		add_child(_rank_aura_mesh)
+	else:
+		var mat: StandardMaterial3D = _rank_aura_mesh.material_override as StandardMaterial3D
+		if mat != null:
+			mat.albedo_color = Color(aura_color.r, aura_color.g, aura_color.b, 0.45)
 
 func _on_coins_changed(new_coins: int) -> void:
 	if _last_coins_amount >= 0 and new_coins > _last_coins_amount:
@@ -311,7 +355,7 @@ func play_sfx(stream: AudioStream, pitch_scale: float = 1.0, volume_db: float = 
 	p.finished.connect(p.queue_free)
 
 func _play_ui_click() -> void:
-	play_sfx(SFX_CLICK, randf_range(0.96, 1.05))
+	play_sfx(SFX_CLICK, randf_range(0.96, 1.04), -5.0)
 
 func perform_dash() -> void:
 	if is_dead or is_dashing or _dash_cooldown > 0.0 or current_energy < dash_energy_cost:
@@ -527,6 +571,10 @@ func _unhandled_input(event: InputEvent) -> void:
 func _physics_process(delta: float) -> void:
 	if is_dead or (inventory_panel != null and inventory_panel.visible) or (map_panel != null and map_panel.visible) or (pause_panel != null and pause_panel.visible):
 		return
+
+	level_elapsed_time += delta
+	if _rank_aura_mesh != null:
+		_rank_aura_mesh.rotate_y(delta * 0.75)
 
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
 	_dash_cooldown = maxf(0.0, _dash_cooldown - delta)
@@ -1330,20 +1378,33 @@ func _die() -> void:
 		var cur: int = int(manager.get("coins"))
 		var remaining: int = maxi(0, cur - lost_coins)
 		manager.set("coins", remaining)
-		if manager.has_method("save_game"):
-			manager.call("save_game")
 		_coins_count = remaining
 		_last_coins_amount = remaining
 		unbanked_coins = 0
+
+	# Risk penalty at 300+ trophies: death subtracts -6 trophies
+	var lost_trophies: int = 0
+	if manager != null and manager.has_method("add_trophies"):
+		var cur_trophies: int = int(manager.get("trophies"))
+		if cur_trophies >= 300:
+			lost_trophies = 6
+			manager.call("add_trophies", -lost_trophies)
+
+	if manager != null and manager.has_method("save_game"):
+		manager.call("save_game")
 
 	if game_over_panel != null:
 		var label: Label = game_over_panel.get_node_or_null("GameOverLabel") as Label
 		var is_ru: bool = (manager != null and str(manager.get("language")) == "RU")
 		if label != null:
+			var death_text: String = ""
 			if lost_coins > 0:
-				label.text = ("ВЫ ПОГИБЛИ\nПотеряно несохраненное золото: -%d 🪙" % lost_coins) if is_ru else ("YOU DIED\nLost Unsaved Gold: -%d 🪙" % lost_coins)
+				death_text = ("ВЫ ПОГИБЛИ\nПотеряно несохраненное золото: -%d 🪙" % lost_coins) if is_ru else ("YOU DIED\nLost Unsaved Gold: -%d 🪙" % lost_coins)
 			else:
-				label.text = "ВЫ ПОГИБЛИ\n(Золото спасено у алтаря)" if is_ru else "YOU DIED\n(Gold Secured at Altar)"
+				death_text = "ВЫ ПОГИБЛИ\n(Золото спасено у алтаря)" if is_ru else "YOU DIED\n(Gold Secured at Altar)"
+			if lost_trophies > 0:
+				death_text += ("\nШтраф риска (ранг 300+): -%d 🏆" % lost_trophies) if is_ru else ("\nRisk Penalty (Rank 300+): -%d 🏆" % lost_trophies)
+			label.text = death_text
 		game_over_panel.visible = true
 
 func _on_restart_pressed() -> void:
