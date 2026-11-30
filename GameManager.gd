@@ -20,7 +20,7 @@ var sfx_volume: float = 1.0
 var is_muted: bool = false
 var fullscreen: bool = false
 var vsync: bool = true
-var coins: int = 100
+var coins: int = 0
 var has_diamond_sword: bool = false
 var language: String = "EN"
 var food_count: int = 1
@@ -124,7 +124,7 @@ const SWORDS_DATA: Dictionary = {
 		"name_en": "Inferno Blade",
 		"desc_ru": "Ранг A • Пламя Очищения (+12 Урона, +12 Энергии за победу)",
 		"desc_en": "Rank A • Purifying Flame (+12 Dmg, +12 Energy on kill)",
-		"price": 80,
+		"price": 450,
 		"texture": "res://assets/swords/sword_flame.png",
 		"color": Color(1.0, 0.45, 0.12),
 		"bonus_dmg": 12.0,
@@ -135,7 +135,7 @@ const SWORDS_DATA: Dictionary = {
 		"name_en": "Titan Stone",
 		"desc_ru": "Ранг A • Руны Земли (+18 Урона, -25% траты выносливости)",
 		"desc_en": "Rank A • Earth Runes (+18 Dmg, -25% stamina sprint cost)",
-		"price": 140,
+		"price": 1100,
 		"texture": "res://assets/swords/sword_earth.png",
 		"color": Color(0.85, 0.72, 0.50),
 		"bonus_dmg": 18.0,
@@ -146,7 +146,7 @@ const SWORDS_DATA: Dictionary = {
 		"name_en": "Zephyr Gale",
 		"desc_ru": "Ранг S • Вихри Небес (+24 Урона, ускорение бега)",
 		"desc_en": "Rank S • Zephyr Whirlwind (+24 Dmg, faster sprint speed)",
-		"price": 200,
+		"price": 2000,
 		"texture": "res://assets/swords/sword_wind.png",
 		"color": Color(0.72, 0.90, 1.0),
 		"bonus_dmg": 24.0,
@@ -157,7 +157,7 @@ const SWORDS_DATA: Dictionary = {
 		"name_en": "Tidal Crest",
 		"desc_ru": "Ранг S • Прилив Жизни (+30 Урона, постоянная регенерация энергии)",
 		"desc_en": "Rank S • Tidal Flow (+30 Dmg, passive energy regeneration)",
-		"price": 260,
+		"price": 3200,
 		"texture": "res://assets/swords/sword_water.png",
 		"color": Color(0.25, 0.82, 0.96),
 		"bonus_dmg": 30.0,
@@ -168,7 +168,7 @@ const SWORDS_DATA: Dictionary = {
 		"name_en": "Void Edge",
 		"desc_ru": "Ранг EX • Теневой Жатвец (+40 Урона, +20 Энергии за победу)",
 		"desc_en": "Rank EX • Void Harvester (+40 Dmg, +20 Energy on kill)",
-		"price": 340,
+		"price": 5000,
 		"texture": "res://assets/swords/sword_dark.png",
 		"color": Color(0.68, 0.42, 0.92),
 		"bonus_dmg": 40.0,
@@ -330,7 +330,7 @@ func load_game() -> void:
 		selected_skin = "girl"
 	unlocked_levels = clampi(int(config.get_value("progress", "unlocked_levels", 1)), 1, MAX_LEVELS)
 	bosses_defeated = clampi(int(config.get_value("progress", "bosses_defeated", 0)), 0, MAX_LEVELS)
-	coins = int(config.get_value("progress", "coins", 100))
+	coins = int(config.get_value("progress", "coins", 0))
 	has_diamond_sword = bool(config.get_value("progress", "has_diamond_sword", false))
 	language = str(config.get_value("progress", "language", "EN"))
 	food_count = int(config.get_value("progress", "food_count", 1))

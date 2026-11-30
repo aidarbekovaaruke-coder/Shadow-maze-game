@@ -484,7 +484,7 @@ func _populate_sword_cards() -> void:
 
 		# Card Container
 		var card: PanelContainer = PanelContainer.new()
-		card.custom_minimum_size = Vector2(152, 320)
+		card.custom_minimum_size = Vector2(154, 325)
 
 		var card_style: StyleBoxFlat = StyleBoxFlat.new()
 		card_style.content_margin_left = 10
@@ -571,7 +571,7 @@ func _populate_sword_cards() -> void:
 		# 4. Price tag at the bottom
 		var price_lbl: Label = Label.new()
 		price_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		price_lbl.add_theme_font_size_override("font_size", 18)
+		price_lbl.add_theme_font_size_override("font_size", 16)
 		if is_equipped:
 			price_lbl.text = TEXT_RU["equipped"] if is_ru else TEXT_EN["equipped"]
 			price_lbl.modulate = Color(0.50, 0.88, 0.72, 1.0)
@@ -586,7 +586,7 @@ func _populate_sword_cards() -> void:
 		# 5. Action Button
 		var btn: Button = Button.new()
 		btn.custom_minimum_size = Vector2(0, 38)
-		btn.add_theme_font_size_override("font_size", 16)
+		btn.add_theme_font_size_override("font_size", 14)
 
 		if is_equipped:
 			btn.text = TEXT_RU["equipped"] if is_ru else TEXT_EN["equipped"]
@@ -781,7 +781,13 @@ func _on_reset_pressed() -> void:
 	if manager != null:
 		manager.set("unlocked_levels", 1)
 		manager.set("bosses_defeated", 0)
-		manager.set("coins", 100)
+		manager.set("coins", 0)
+		manager.set("trophies", 0)
+		manager.set("highest_trophies", 0)
+		manager.set("claimed_rank_rewards", [])
+		manager.set("unlocked_swords", ["diamond"])
+		manager.set("equipped_sword", "diamond")
+		manager.set("has_diamond_sword", false)
 		var achs: Dictionary = {
 			"first_step": true,
 			"first_blood": false,
@@ -793,6 +799,8 @@ func _on_reset_pressed() -> void:
 	_refresh_stats()
 	_populate_levels()
 	_populate_trophies()
+	_populate_sword_cards()
+	_update_showcase_sword()
 	var lang: String = manager.get("language") if manager != null else "EN"
 	var msg: String = TEXT_RU["reset_done"] if lang == "RU" else TEXT_EN["reset_done"]
 	_show_notice(msg)
