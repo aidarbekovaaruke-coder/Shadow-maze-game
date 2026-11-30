@@ -11,10 +11,6 @@ func _enter_tree() -> void:
 func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	progress_bar.value = 0.0
-
-func _process(_delta: float) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	progress_label.text = "Loading maze... 0%"
 	fade_overlay.color.a = 1.0
 	var entrance_tween: Tween = create_tween()
@@ -24,10 +20,18 @@ func _process(_delta: float) -> void:
 	var progress_tween: Tween = create_tween()
 	progress_tween.set_trans(Tween.TRANS_SINE)
 	progress_tween.set_ease(Tween.EASE_IN_OUT)
-	progress_tween.tween_method(_update_progress, 0.0, 100.0, 2.5)
+	progress_tween.tween_method(_update_progress, 0.0, 100.0, 2.0)
 	progress_tween.tween_callback(_fade_and_open_menu)
 
+func _process(_delta: float) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
 func _update_progress(value: float) -> void:
+	if progress_bar == null:
+		progress_bar = get_node_or_null("CenterPanel/ProgressBar") as ProgressBar
+	if progress_label == null:
+		progress_label = get_node_or_null("CenterPanel/ProgressLabel") as Label
 	if progress_bar != null:
 		progress_bar.value = value
 	if progress_label != null:

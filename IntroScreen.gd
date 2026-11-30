@@ -16,10 +16,6 @@ func _ready() -> void:
 	Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 	fade_overlay.color.a = 1.0
 
-func _process(_delta: float) -> void:
-	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
 	# Fade in from black
 	var entrance: Tween = create_tween()
 	entrance.set_trans(Tween.TRANS_SINE)
@@ -41,6 +37,14 @@ func _process(_delta: float) -> void:
 		blink.set_trans(Tween.TRANS_SINE)
 		blink.tween_property(continue_hint, "modulate:a", 0.35, 1.0)
 		blink.tween_property(continue_hint, "modulate:a", 1.0, 1.0)
+
+func _process(_delta: float) -> void:
+	if Input.mouse_mode != Input.MOUSE_MODE_VISIBLE:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+
+func _gui_input(event: InputEvent) -> void:
+	if (event is InputEventMouseButton and event.pressed) or (event is InputEventKey and event.pressed):
+		_transition_to_loading()
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and event.pressed) or (event is InputEventKey and event.pressed):
