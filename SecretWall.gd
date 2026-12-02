@@ -30,12 +30,12 @@ func _ready() -> void:
 func _build_wall() -> void:
 	# Material with subtle rune luminescence (#8FA89B / #E8D2A6)
 	_wall_material = StandardMaterial3D.new()
-	_wall_material.albedo_color = Color(0.27, 0.38, 0.34, 1.0) # Slightly lighter than regular #3B5249 wall
+	_wall_material.albedo_color = Color(0.34, 0.44, 0.17, 1.0) # Matches khaki-green maze wall
 	_wall_material.roughness = 0.8
 	_wall_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_wall_material.emission_enabled = true
-	_wall_material.emission = Color(0.55, 0.72, 0.65, 1.0)
-	_wall_material.emission_energy_multiplier = 0.2
+	_wall_material.emission = Color(0.48, 0.60, 0.24, 1.0)
+	_wall_material.emission_energy_multiplier = 0.14
 
 	var grad_tex: Texture2D = load("res://assets/textures/wall_gradient.png") as Texture2D
 	if grad_tex != null:

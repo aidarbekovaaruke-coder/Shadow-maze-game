@@ -6,13 +6,14 @@
 [ext_resource type="AudioStream" path="res://assets/sounds/ambient_lofi_loop.wav" id="4_ambient"]
 
 [sub_resource type="ProceduralSkyMaterial" id="GardenSkyMaterial"]
-energy_multiplier = 1.15
-sky_top_color = Color(0.169, 0.227, 0.290, 1)
-sky_horizon_color = Color(0.478, 0.620, 0.694, 1)
-ground_bottom_color = Color(0.16, 0.23, 0.20, 1)
-ground_horizon_color = Color(0.56, 0.66, 0.61, 1)
-sun_angle_max = 12.0
-sun_curve = 0.08
+energy_multiplier = 1.0
+sky_top_color = Color(0.28, 0.58, 0.90, 1)
+sky_horizon_color = Color(0.56, 0.80, 0.96, 1)
+sky_curve = 0.22
+ground_bottom_color = Color(0.28, 0.38, 0.20, 1)
+ground_horizon_color = Color(0.54, 0.72, 0.56, 1)
+sun_angle_max = 18.0
+sun_curve = 0.12
 
 [sub_resource type="Sky" id="GardenSky"]
 sky_material = SubResource("GardenSkyMaterial")
@@ -21,14 +22,21 @@ sky_material = SubResource("GardenSkyMaterial")
 background_mode = 2
 sky = SubResource("GardenSky")
 ambient_light_source = 3
-ambient_light_color = Color(0.478, 0.620, 0.694, 1)
-ambient_light_energy = 0.8
+ambient_light_color = Color(0.66, 0.84, 0.96, 1)
+ambient_light_sky_contribution = 0.82
+ambient_light_energy = 0.65
 fog_enabled = true
-fog_light_color = Color(0.478, 0.620, 0.694, 1)
-fog_density = 0.016
-fog_aerial_perspective = 0.4
-fog_sky_affect = 0.6
-tonemap_exposure = 1.05
+fog_light_color = Color(0.62, 0.83, 0.96, 1)
+fog_density = 0.007
+fog_aerial_perspective = 0.3
+fog_sky_affect = 0.12
+glow_enabled = true
+glow_intensity = 0.65
+glow_strength = 0.9
+glow_bloom = 0.14
+glow_hdr_threshold = 1.15
+tonemap_mode = 3
+tonemap_exposure = 0.94
 
 [node name="MainLevel" type="Node3D" unique_id=1353054545]
 
@@ -36,10 +44,11 @@ tonemap_exposure = 1.05
 environment = SubResource("Environment_dungeon")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=217324688]
-transform = Transform3D(0.8253356, 0.44229966, -0.3509874, 0, 0.62161, 0.7833269, 0.5646425, -0.6465076, 0.51303685, 0, 0, 0)
-light_color = Color(1.0, 0.93, 0.77, 1)
-light_energy = 1.35
+transform = Transform3D(-0.173648, -0.352924, 0.919397, 0.000000, 0.933580, 0.358368, -0.984808, 0.062230, -0.162115, 0, 0, 0)
+light_color = Color(1.0, 0.89, 0.50, 1)
+light_energy = 1.38
 shadow_enabled = true
+shadow_opacity = 0.62
 sky_mode = 0
 
 [node name="Player" parent="." unique_id=1035226865 instance=ExtResource("1_player")]

@@ -56,11 +56,11 @@ const MazeKnightScript: GDScript = preload("res://MazeKnight.gd")
 const DestructiblePropScript: GDScript = preload("res://DestructibleProp.gd")
 
 @export_group("Colors")
-# 60% — Основной цвет (Зеленый лабиринт):
-# Шалфейный (#8FA89B) для пола, хвойно-бирюзовый (#3B5249) для стен с градиентом
-@export var wall_color: Color = Color(0.231, 0.322, 0.286, 1.0) # #3B5249
-@export var floor_color: Color = Color(0.561, 0.659, 0.608, 1.0) # #8FA89B Sage
-@export var ceiling_color: Color = Color(0.165, 0.231, 0.212, 1.0) # #2A3B36
+# 60% — Основной цвет (Насыщенный зелёный хаки лабиринт):
+# Шалфейно-мятный пол, сочный оливково-зелёный хаки для стен с мягким градиентом
+@export var wall_color: Color = Color(0.32, 0.42, 0.16, 1.0) # Rich Khaki Green (#526B29)
+@export var floor_color: Color = Color(0.45, 0.57, 0.44, 1.0) # Balanced Sage
+@export var ceiling_color: Color = Color(0.24, 0.32, 0.15, 1.0) # Olive Moss
 
 var _geometry_root: Node3D
 var _wall_material: StandardMaterial3D
@@ -298,7 +298,7 @@ func _place_player(cell_position: Vector3, column_index: int, row_index: int) ->
 	lantern.name = "CellLantern_%d_%d" % [column_index, row_index]
 	lantern.position = cell_position + Vector3(0.0, 2.8, 0.0)
 	lantern.light_color = Color(1.0, 0.88, 0.65, 1.0)
-	lantern.light_energy = 1.3
+	lantern.light_energy = 0.55
 	lantern.omni_range = TILE_SIZE * 2.2
 	lantern.shadow_enabled = false
 	_geometry_root.add_child(lantern)
